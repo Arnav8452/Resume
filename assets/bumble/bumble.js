@@ -508,8 +508,9 @@
     const armsAtSides = !gestureActive && isRestingWing && s.pose !== "vent_pancake" && s.pose !== "smug" && s.pose !== "sleep" && s.pose !== "crash_recovery";
     if (armsAtSides) {
       const sway = Math.sin(time * 2.1) * 0.03;
-      drawWing(ctx, -R * 0.86 - s.yaw * 5, R * 0.04, -1, 0.5 + sway, 0.9);
-      drawWing(ctx, R * 0.86 - s.yaw * 5, R * 0.04, 1, 0.5 - sway, 0.9);
+      // (resume site) folded closer than in Reflect: on this page the wings only open in flight
+      drawWing(ctx, -R * 0.72 - s.yaw * 5, R * 0.14, -1, 1.12 + sway, 0.8);
+      drawWing(ctx, R * 0.72 - s.yaw * 5, R * 0.14, 1, 1.12 - sway, 0.8);
     }
     if (!gestureActive && !armsAtSides) drawWing(
       ctx,
