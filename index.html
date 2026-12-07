@@ -207,6 +207,10 @@
     .room-title[data-hand] { --u: clamp(92px, 11vw, 128px); --sw: .026; }
     .room-head { align-items: end; }
     .room-num { line-height: .85; }
+    .hero h1 .hand-row { display: flex; align-items: flex-end; gap: .4rem; }
+    .mini-atom { display: block; flex: none; margin-bottom: -.35em; line-height: 0; }
+    .mini-atom canvas { width: clamp(96px, 13vw, 150px); height: auto; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .book .note { font-size: 11px; color: var(--muted); margin-top: .35rem; }
     footer .sign[data-hand] { --u: 46px; --sw: .04; color: var(--ink); display: inline-block; vertical-align: middle; margin-left: .3rem; }
 
     /* visitors' book */
@@ -239,6 +243,17 @@
       .entry, .materials div { grid-template-columns: 1fr; gap: .2rem; }
       .frame { border-width: 8px; }
     }
+    @media (max-width: 600px) {
+      header.top { flex-direction: column; align-items: stretch; gap: .5rem; padding: .8rem 1.25rem .6rem; }
+      header.top .sub { display: none; }
+      header.top nav { flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; padding-bottom: 2px;
+        -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+      header.top nav::-webkit-scrollbar { display: none; }
+      header.top nav a { white-space: nowrap; }
+      .hero { padding: 2.4rem 0 2.8rem; gap: 1.8rem; }
+      .hero h1 em { margin-top: .45em; }
+      .eyebrow { margin-bottom: .8rem; }
+    }
     @media (max-width: 480px) {
       .book form { grid-template-columns: 1fr 1fr; }
       .book input { grid-column: 1 / -1; }
@@ -254,7 +269,7 @@
   <a class="skip" href="#room-1">Skip to the works</a>
 
   <header class="top">
-    <div>Arnav Chandra &nbsp;·&nbsp; Selected Works 2024–2026</div>
+    <div>Arnav Chandra<span class="sub"> &nbsp;·&nbsp; Selected Works 2024–2026</span></div>
     <nav aria-label="Rooms">
       <a href="#room-1"><b>I</b>Mascots</a>
       <a href="#room-2"><b>II</b>Systems</a>
@@ -268,7 +283,7 @@
   <main>
     <div class="wrap">
       <section class="hero" aria-label="Introduction">
-        <h1><span class="hand-line" data-hand="sign">Arnav</span> <span class="hand-line" data-hand="chandra">Chandra</span> <em>builds small creatures<br>and serious systems.</em></h1>
+        <h1><span class="hand-row"><span class="hand-line" data-hand="sign">Arnav</span><a class="mini-atom" href="#room-1" aria-label="Atom, waving from the title. See Room I"><canvas id="mini-atom" width="150" height="120"></canvas></a></span> <span class="hand-line" data-hand="chandra" data-after="0.75">Chandra</span> <em>builds small creatures<br>and serious systems.</em></h1>
         <div class="wall-text">
           <div class="eyebrow">AI &amp; data systems · Goa, India · open to remote work</div>
           <p>An exhibition of recent work. Two mascots with inner lives: Atom, who lives on an AI agent's prompt bar, and Bumble, the small judgmental bird inside Reflect. One system for judging risk at a quant evaluation platform. And two honest attempts to find an edge in Indian markets.</p>
@@ -468,19 +483,20 @@ P3  cockpit      127.0.0.1:8765
         <div class="room-head">
           <div class="room-num">VI</div>
           <h2 class="room-title" id="r6" data-hand="book">Visitors' book</h2>
-          <p class="room-note">Leave a line. It is written by hand, by a model running in your browser.</p>
+          <p class="room-note">Sign with your name. A model running in your browser writes it by hand.</p>
         </div>
         <div class="wide">
           <div>
             <div class="frame book">
               <svg class="page" id="book-page" role="img" aria-label="A ruled page with handwriting on it"></svg>
               <form id="book-form" autocomplete="off">
-                <label class="sr-only" for="book-text">What should the pen write?</label>
-                <input id="book-text" maxlength="70" placeholder="Type a line to sign the book" value="">
-                <button type="submit" id="book-write">Write it</button>
+                <label class="sr-only" for="book-text">Your name</label>
+                <input id="book-text" maxlength="24" placeholder="Your name" value="" autocapitalize="words" spellcheck="false">
+                <button type="submit" id="book-write">Sign</button>
                 <button type="button" class="ghost" id="book-hand" title="Write in another of the model's 1,192 hands">Another hand</button>
               </form>
-              <div class="status" id="book-status" aria-live="polite">The pen loads when you first write (5.8 MB, kept by your browser after that).</div>
+              <div class="status" id="book-status" aria-live="polite">The pen loads when you first sign (5.8 MB, kept by your browser after that).</div>
+              <div class="note">Only you can see what the pen writes here. Nothing is saved or sent anywhere.</div>
             </div>
           </div>
           <div class="label">
@@ -488,7 +504,7 @@ P3  cockpit      127.0.0.1:8765
             <h3>PenGPT <span>2026</span></h3>
             <div class="role">Sam Greydanus</div>
             <div class="medium">A 6 MB transformer that emits pen strokes one token at a time, here in plain JavaScript and WebAssembly. 1,192 hands.</div>
-            <p>Every handwritten title in this exhibition was written by this model in one of its hands, kuoks, chosen from a sheet of forty-eight. Type a line and it writes it for you, stroke by stroke, on your own device: nothing you type leaves this page.</p>
+            <p>Every handwritten title in this exhibition was written by this model in one of its hands, kuoks, chosen from a sheet of forty-eight. Sign with your name and it writes it for you, stroke by stroke, on your own device: nothing you type leaves this page.</p>
             <div class="more"><a href="https://github.com/greydanus/pengpt" target="_blank">github.com/greydanus/pengpt</a><span style="color:var(--muted)">Apache 2.0, used unchanged</span></div>
           </div>
         </div>
@@ -558,6 +574,22 @@ P3  cockpit      127.0.0.1:8765
     atomCv.addEventListener('click', () => { if (!still) play('dance', 0); });
     if (still) { loadSheet('idle').then((s) => { cur = s; frame = 0; paintAtom(); }); }
     else { nextInPlan(); requestAnimationFrame(tickAtom); setTimeout(() => ['thinking', 'typing', 'happy', 'dance'].forEach(loadSheet), 600); }
+
+    // mini Atom beside the name: the idle loop, always
+    const mini = document.getElementById('mini-atom');
+    if (mini) {
+      const mctx = mini.getContext('2d'); mctx.imageSmoothingEnabled = false;
+      loadSheet('idle').then((s) => {
+        let f = 0, next = 0;
+        const paint = () => { mctx.clearRect(0, 0, 150, 120); mctx.drawImage(s.img, (f % s.cols) * s.w, Math.floor(f / s.cols) * s.h, s.w, s.h, 0, 0, 150, 120); };
+        if (still) return paint();
+        const loop = (now) => {
+          if (now >= next) { const [lo, hi] = s.loop || [0, s.durations.length - 1]; f = f >= hi ? lo : f + 1; next = now + (s.durations[f] || 100); paint(); }
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      });
+    }
 
     // ---------- Bumble: Reflect's own renderer ----------
     const bCv = document.getElementById('bumble');
@@ -670,10 +702,10 @@ P3  cockpit      127.0.0.1:8765
       for (const d of t.d) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); svg.appendChild(p); }
       return svg;
     }
-    function pace(paths, seconds) {
+    function pace(paths, seconds, start = 0) {
       const lens = paths.map((p) => { try { return p.getTotalLength() || 0.01; } catch (e) { return 0.01; } });
       const total = lens.reduce((a, b) => a + b, 0) || 1;
-      let at = 0;
+      let at = start;
       paths.forEach((p, i) => { const d = seconds * lens[i] / total; p.style.setProperty('--d', d.toFixed(3) + 's'); p.style.setProperty('--w', at.toFixed(3) + 's'); at += d + 0.04; });
     }
     const T = window.HAND_TITLES || {};
@@ -686,7 +718,7 @@ P3  cockpit      127.0.0.1:8765
       const label = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: el.textContent });
       el.replaceChildren(label, svg);
       el.classList.add('inked');
-      pace([...svg.querySelectorAll('path')], Math.min(2.2, 0.55 + t.w * 0.45));
+      pace([...svg.querySelectorAll('path')], Math.min(2.2, 0.45 + t.w * 0.4), +(el.dataset.after || 0));
       if (still) el.classList.add('drawn'); else seen.observe(el);
     });
 
@@ -767,9 +799,23 @@ P3  cockpit      127.0.0.1:8765
       }
       x += hi - lo + SPACE;
     }
+    // Names only, and not abuse: the book writes "<name> was here".
+    const [LONG, SHORT] = atob('ZnVjayxmY2ssc2hpdGhlYWQsYnVsbHNoaXQsYml0Y2gsY3VudCxuaWdnZXIsbmlnZ2EsZmFnZ290LHJldGFyZCx3aG9yZSxzbHV0LHJhcGlzdCxwdXNzeSxwZW5pcyx2YWdpbmEscG9ybixoaXRsZXIsa2lrZSx0cmFubnksd2Fuayx0d2F0LGJhc3RhcmQsYXNzaG9sZSxhcnNlaG9sZSxkaWxkbyxtb3RoZXJmLGplcmtvZmYsYmxvd2pvYixoYW5kam9iLGNvY2tzdWNrLGtpbGx5b3Vyc2VsZixjaHV0aXlhLGNodXRpeWUsbWFkYXJjaG9kLG1hZGVyY2hvZCxiZWhlbmNob2QsYmhlbmNob2QsYmVuY2hvZCxiaG9zZCxiaG9zYWQsZ2FuZHUsZ2FhbmR1LGpoYWFudCxjaGluYWx8ZnVrLGZ1Y2tlcixzaGl0LHNoaXRzLHNoaXR0eSxhc3MsYXJzZSxkaWNrLGRpY2tzLGNvY2ssY29ja3Msc3BpYyxjaGluayxzZXgsc2V4eSx0aXQsdGl0cyx0aXR0eSxjdW0sZmFnLGZhZ3MsbWMsYmMsYnNkayxreXMsaG9lLGhvZXMsbnVkZSxudWRlcyxib29iLGJvb2JzLGFuYWwscGlzcyxjcmFwLGR5a2UsaG9tbyxnYW5kLGdhYW5kLGxvZGUsbG9kYSxsdW5kLGNob2QscmFuZGksc3VhcixrdXR0YSxrdXR0aSxrYW1pbmEsa2FtaW5lLHRhdHRpLG5hemksbmF6aXMscmFwZSxyYXBlZCxsYXVkYSxsYXZkYSxwb3Jubyx4eHg=').split('|').map((l) => l.split(','));
+    const squash = (t) => t.replace(/(.)\1{2,}/g, '$1');
+    function unkind(name) {
+      const plain = name.toLowerCase().replace(/[0@4]/g, (c) => ({ '0': 'o', '@': 'a', '4': 'a' })[c]).replace(/[^a-z ]/g, '');
+      const words = plain.split(' ').filter(Boolean), joined = words.join('');
+      return LONG.some((w) => joined.includes(w) || squash(joined).includes(w)) || words.some((w) => SHORT.includes(w) || SHORT.includes(squash(w)));
+    }
+    field.addEventListener('input', () => {
+      const clean = field.value.replace(/[^A-Za-z .'-]/g, '').replace(/\s{2,}/g, ' ');
+      if (clean !== field.value) field.value = clean;
+    });
     async function write() {
-      const text = field.value.trim().replace(/\s+/g, ' ');
-      if (!text) { field.focus(); return; }
+      const name = field.value.trim().replace(/\s+/g, ' ');
+      if (!/[A-Za-z]/.test(name)) { status.textContent = 'Type your name, and the pen will sign the book for you.'; return; }
+      if (unkind(name)) { status.textContent = 'The pen would rather not write that. Try your name.'; return; }
+      const text = `${name} was here`;
       writeBtn.disabled = true;
       try { await startPen(); }
       catch (e) { status.textContent = `The pen could not start here (${e.message}).`; writeBtn.disabled = false; ready = null; return; }
@@ -783,7 +829,7 @@ P3  cockpit      127.0.0.1:8765
     handBtn.addEventListener('click', async () => {
       try { await startPen(); } catch (e) { return; }
       writer = hands[Math.floor(Math.random() * hands.length)];
-      if (field.value.trim()) write(); else status.textContent = `Hand ${writer} is holding the pen. Type a line.`;
+      if (field.value.trim()) write(); else status.textContent = `Hand ${writer} is holding the pen. Type your name.`;
     });
 
     // ---------- Forty tests, one pass ----------
