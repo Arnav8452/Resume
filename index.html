@@ -38,6 +38,7 @@
   }
   </script>
 
+  <script src="assets/hand/titles.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Silkscreen&display=swap" rel="stylesheet">
@@ -195,6 +196,33 @@
     .materials div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; font-size: 12px; color: var(--ink-soft); }
     .materials span { color: var(--muted); font-size: 11px; }
 
+    /* handwriting (PenGPT, hand kuoks) */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    html.hand [data-hand]:not(.inked) { visibility: hidden; }
+    [data-hand] svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: var(--sw, .026); stroke-linecap: round; stroke-linejoin: round; }
+    [data-hand] path { stroke-dasharray: 1.001; stroke-dashoffset: 1.001; }
+    [data-hand].drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d, .3s) cubic-bezier(.45,.05,.55,.95) var(--w, 0s); }
+    .hero h1 .hand-line { display: block; --u: clamp(150px, 26vw, 290px); --sw: .02; }
+    .hero h1 .hand-line + .hand-line { margin: .12em 0 0 .55em; }
+    .room-title[data-hand] { --u: clamp(92px, 11vw, 128px); --sw: .026; }
+    .room-head { align-items: end; }
+    .room-num { line-height: .85; }
+    footer .sign[data-hand] { --u: 46px; --sw: .04; color: var(--ink); display: inline-block; vertical-align: middle; margin-left: .3rem; }
+
+    /* visitors' book */
+    .book { background: #fbf9f4; }
+    .book svg.page { display: block; width: 100%; height: auto; overflow: visible; }
+    .book .page line { stroke: #d6dde8; stroke-width: .006; }
+    .book .page path { fill: none; stroke: var(--ink-pen, #1b1714); stroke-width: .016; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1.001; stroke-dashoffset: 1.001; animation: ink var(--d, .25s) linear var(--w, 0s) forwards; }
+    @keyframes ink { to { stroke-dashoffset: 0; } }
+    .book form { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; margin-top: 1.1rem; }
+    .book input { font: inherit; font-size: 13px; padding: .6rem .75rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); min-width: 0; }
+    .book input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+    .book button { font: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: .6rem .9rem; border: 1px solid var(--ink); background: var(--ink); color: var(--wall); cursor: pointer; }
+    .book button.ghost { background: transparent; color: var(--ink); }
+    .book button:disabled { opacity: .45; cursor: default; }
+    .book .status { font-size: 11px; color: var(--muted); margin-top: .6rem; min-height: 1.4em; }
+
     footer { border-top: 1px solid var(--rule); padding: 2.2rem 0 3rem; font-size: 11px; color: var(--muted); }
     footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
 
@@ -211,9 +239,14 @@
       .entry, .materials div { grid-template-columns: 1fr; gap: .2rem; }
       .frame { border-width: 8px; }
     }
+    @media (max-width: 480px) {
+      .book form { grid-template-columns: 1fr 1fr; }
+      .book input { grid-column: 1 / -1; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .printout .cur { animation: none; }
+      [data-hand] path, .book .page path { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; animation: none; }
     }
   </style>
 </head>
@@ -227,14 +260,15 @@
       <a href="#room-2"><b>II</b>Systems</a>
       <a href="#room-3"><b>III</b>Markets</a>
       <a href="#archive"><b>IV</b>Archive</a>
-      <a href="#cv">Curriculum vitae</a>
+      <a href="#cv"><b>V</b>CV</a>
+      <a href="#book"><b>VI</b>Visitors' book</a>
     </nav>
   </header>
 
   <main>
     <div class="wrap">
       <section class="hero" aria-label="Introduction">
-        <h1>Arnav<br>Chandra <em>builds small creatures<br>and serious systems.</em></h1>
+        <h1><span class="hand-line" data-hand="sign">Arnav</span> <span class="hand-line" data-hand="chandra">Chandra</span> <em>builds small creatures<br>and serious systems.</em></h1>
         <div class="wall-text">
           <div class="eyebrow">AI &amp; data systems · Goa, India · open to remote work</div>
           <p>An exhibition of recent work. Two mascots with inner lives: Atom, who lives on an AI agent's prompt bar, and Bumble, the small judgmental bird inside Reflect. One system for judging risk at a quant evaluation platform. And two honest attempts to find an edge in Indian markets.</p>
@@ -253,7 +287,7 @@
       <section class="room" id="room-1" aria-labelledby="r1">
         <div class="room-head">
           <div class="room-num">I</div>
-          <h2 class="room-title" id="r1">Mascots</h2>
+          <h2 class="room-title" id="r1" data-hand="mascots">Mascots</h2>
           <p class="room-note">Characters that react to what software is doing. Both are running live on this wall, drawn by their own engines.</p>
         </div>
 
@@ -302,7 +336,7 @@
       <section class="room" id="room-2" aria-labelledby="r2">
         <div class="room-head">
           <div class="room-num">II</div>
-          <h2 class="room-title" id="r2">Systems</h2>
+          <h2 class="room-title" id="r2" data-hand="systems">Systems</h2>
           <p class="room-note">Work for a quant evaluation platform, where every trader's equity curve is a portrait of their risk.</p>
         </div>
 
@@ -335,7 +369,7 @@
       <section class="room" id="room-3" aria-labelledby="r3">
         <div class="room-head">
           <div class="room-num">III</div>
-          <h2 class="room-title" id="r3">Markets</h2>
+          <h2 class="room-title" id="r3" data-hand="markets">Markets</h2>
           <p class="room-note">Personal research on Indian markets with a ₹1–2 lakh account. Pre-registered, cost-aware, and mostly about learning what does not work.</p>
         </div>
 
@@ -382,7 +416,7 @@ P3  cockpit      127.0.0.1:8765
       <section class="room" id="archive" aria-labelledby="r4">
         <div class="room-head">
           <div class="room-num">IV</div>
-          <h2 class="room-title" id="r4">Archive</h2>
+          <h2 class="room-title" id="r4" data-hand="archive">Archive</h2>
           <p class="room-note">Earlier systems, mostly built to run on a 4&nbsp;GB laptop GPU with no cloud bill.</p>
         </div>
         <ol class="catalogue">
@@ -398,7 +432,7 @@ P3  cockpit      127.0.0.1:8765
       <section class="room" id="cv" aria-labelledby="r5">
         <div class="room-head">
           <div class="room-num">V</div>
-          <h2 class="room-title" id="r5">Curriculum vitae</h2>
+          <h2 class="room-title" id="r5" data-hand="cv">Curriculum vitae</h2>
         </div>
         <div class="cv">
           <div>
@@ -428,13 +462,45 @@ P3  cockpit      127.0.0.1:8765
           </div>
         </div>
       </section>
+
+      <!-- VISITORS' BOOK -->
+      <section class="room" id="book" aria-labelledby="r6">
+        <div class="room-head">
+          <div class="room-num">VI</div>
+          <h2 class="room-title" id="r6" data-hand="book">Visitors' book</h2>
+          <p class="room-note">Leave a line. It is written by hand, by a model running in your browser.</p>
+        </div>
+        <div class="wide">
+          <div>
+            <div class="frame book">
+              <svg class="page" id="book-page" role="img" aria-label="A ruled page with handwriting on it"></svg>
+              <form id="book-form" autocomplete="off">
+                <label class="sr-only" for="book-text">What should the pen write?</label>
+                <input id="book-text" maxlength="70" placeholder="Type a line to sign the book" value="">
+                <button type="submit" id="book-write">Write it</button>
+                <button type="button" class="ghost" id="book-hand" title="Write in another of the model's 1,192 hands">Another hand</button>
+              </form>
+              <div class="status" id="book-status" aria-live="polite">The pen loads when you first write (5.8 MB, kept by your browser after that).</div>
+            </div>
+          </div>
+          <div class="label">
+            <div class="cat">Cat. 11 · On loan</div>
+            <h3>PenGPT <span>2026</span></h3>
+            <div class="role">Sam Greydanus</div>
+            <div class="medium">A 6 MB transformer that emits pen strokes one token at a time, here in plain JavaScript and WebAssembly. 1,192 hands.</div>
+            <p>Every handwritten title in this exhibition was written by this model in one of its hands, kuoks, chosen from a sheet of forty-eight. Type a line and it writes it for you, stroke by stroke, on your own device: nothing you type leaves this page.</p>
+            <div class="more"><a href="https://github.com/greydanus/pengpt" target="_blank">github.com/greydanus/pengpt</a><span style="color:var(--muted)">Apache 2.0, used unchanged</span></div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer>
     <div class="wrap">
       <span>Arnav Chandra · Selected Works 2024–2026</span>
-      <span>Exhibition designed and built by the artist. Atom and Bumble are drawn live by their own code.</span>
+      <span>Exhibition designed and built by the artist <span class="sign" data-hand="sign">Arnav</span></span>
+      <span>Atom and Bumble are drawn live by their own code. Titles are written by <a href="https://github.com/greydanus/pengpt" target="_blank">PenGPT</a>, a model by Sam Greydanus, in its hand kuoks.</span>
     </div>
   </footer>
 
@@ -593,6 +659,132 @@ P3  cockpit      127.0.0.1:8765
     redraw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
     rCv.addEventListener('click', () => { seed += 1; redraw(); });
+
+    // ---------- Handwritten titles (PenGPT, hand kuoks) ----------
+    const NS = 'http://www.w3.org/2000/svg';
+    function inkSVG(t, cls) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${t.w} ${t.h}`);
+      svg.setAttribute('aria-hidden', 'true');
+      if (cls) svg.setAttribute('class', cls);
+      for (const d of t.d) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); svg.appendChild(p); }
+      return svg;
+    }
+    function pace(paths, seconds) {
+      const lens = paths.map((p) => { try { return p.getTotalLength() || 0.01; } catch (e) { return 0.01; } });
+      const total = lens.reduce((a, b) => a + b, 0) || 1;
+      let at = 0;
+      paths.forEach((p, i) => { const d = seconds * lens[i] / total; p.style.setProperty('--d', d.toFixed(3) + 's'); p.style.setProperty('--w', at.toFixed(3) + 's'); at += d + 0.04; });
+    }
+    const T = window.HAND_TITLES || {};
+    const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('drawn'); seen.unobserve(e.target); } }), { threshold: 0.6 });
+    document.querySelectorAll('[data-hand]').forEach((el) => {
+      const t = T[el.dataset.hand];
+      if (!t) { el.classList.add('inked'); return; }
+      const svg = inkSVG(t);
+      svg.style.width = `calc(${t.w} * var(--u, 100px))`;
+      const label = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: el.textContent });
+      el.replaceChildren(label, svg);
+      el.classList.add('inked');
+      pace([...svg.querySelectorAll('path')], Math.min(2.2, 0.55 + t.w * 0.45));
+      if (still) el.classList.add('drawn'); else seen.observe(el);
+    });
+
+    // ---------- Visitors' book: PenGPT live, in a worker ----------
+    const page = document.getElementById('book-page');
+    const form = document.getElementById('book-form');
+    const field = document.getElementById('book-text');
+    const writeBtn = document.getElementById('book-write');
+    const handBtn = document.getElementById('book-hand');
+    const status = document.getElementById('book-status');
+    const W = 5.4, LINE = 0.55, TOP = 0.42, SPACE = 0.16, ROWS = 3, PADX = 0.22;
+    const INKS = ['#1b1714', '#1a237e', '#0f4c5c', '#1b4332', '#5f0f40', '#6b2d0f'];
+    page.setAttribute('viewBox', `${-PADX} ${-TOP} ${W + 2 * PADX} ${TOP + (ROWS - 1) * LINE + 0.25}`);
+    function rules() {
+      page.replaceChildren();
+      for (let k = 0; k < ROWS; k++) { const l = document.createElementNS(NS, 'line'); Object.entries({ x1: -PADX, x2: W + PADX, y1: k * LINE, y2: k * LINE }).forEach(([a, v]) => l.setAttribute(a, v)); page.appendChild(l); }
+    }
+    function inkFor(name) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return name === 'kuoks' ? INKS[0] : INKS[h % INKS.length]; }
+    // the welcome line, pre-written, until someone writes their own
+    rules();
+    if (T.welcome) {
+      const g = document.createElementNS(NS, 'g');
+      const s = Math.min(1, W / T.welcome.w);
+      g.setAttribute('transform', `translate(0 ${LINE}) scale(${s}) translate(0 ${-T.welcome.base})`);
+      const svg = inkSVG(T.welcome);
+      [...svg.childNodes].forEach((p) => g.appendChild(p));
+      page.appendChild(g);
+      const paths = [...g.querySelectorAll('path')];
+      paths.forEach((p) => { p.style.animationPlayState = 'paused'; });
+      new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { pace(paths, 2.4); paths.forEach((p) => { p.style.animationPlayState = 'running'; }); o.disconnect(); } }), { threshold: 0.5 }).observe(page);
+    }
+
+    let worker = null, ready = null, run = 0, hands = [], writer = 'kuoks', x = 0, ln = 0, words = 0, delay = 0;
+    const FILE = new URL('assets/pengpt/hand.npz', location.href).href;
+    function startPen() {
+      if (ready) return ready;
+      ready = new Promise((ok, no) => {
+        try { worker = new Worker('assets/pengpt/pen.js', { type: 'module' }); } catch (e) { no(e); return; }
+        worker.onerror = (e) => no(new Error(e.message || 'this browser cannot run the pen'));
+        worker.onmessage = ({ data: m }) => {
+          if (m.progress) { if (m.total) status.textContent = `Fetching the pen… ${Math.round(100 * m.got / m.total)}% of ${(m.total / 1e6).toFixed(1)} MB`; return; }
+          if (m.error) { if (m.id === 'init') no(new Error(m.error)); else status.textContent = `The pen stopped: ${m.error}`; return; }
+          if (m.ready) { hands = m.writers; ok(); return; }
+          if (m.id !== run) return;
+          if (m.points) return place(m.points);
+          if (m.done) { status.textContent = `${words} word${words === 1 ? '' : 's'} in ${(m.ms / 1000).toFixed(2)} s, in your browser · hand ${writer} of ${(hands.length).toLocaleString()}`; writeBtn.disabled = false; }
+        };
+        status.textContent = 'Fetching the pen…';
+        worker.postMessage({ model: 'hand', file: FILE, id: 'init' });
+      });
+      return ready;
+    }
+    function place(p) {
+      words++;
+      let lo = Infinity, hi = -Infinity;
+      for (let i = 0; i < p.length; i += 3) { lo = Math.min(lo, p[i]); hi = Math.max(hi, p[i]); }
+      if (!isFinite(lo)) return;
+      if (x > 0 && x + hi - lo > W) { x = 0; ln++; }
+      if (ln >= ROWS) return;
+      const dx = x - lo, dy = ln * LINE, made = [];
+      for (let i = 0, a = -1, n = p.length / 3; i <= n; i++) {
+        const down = i < n && p[3 * i + 2] === 1;
+        if (down && a < 0) a = i;
+        if (!down && a >= 0) {
+          let d = '';
+          for (let j = a; j < i; j++) d += (j === a ? 'M' : ' L') + (p[3 * j] + dx).toFixed(3) + ' ' + (p[3 * j + 1] + dy).toFixed(3);
+          if (i - a === 1) d += ' l0.001 0';
+          const path = document.createElementNS(NS, 'path');
+          path.setAttribute('d', d); path.setAttribute('pathLength', '1');
+          page.appendChild(path); made.push(path);
+          a = -1;
+        }
+      }
+      if (still) { made.forEach((q) => { q.style.animation = 'none'; q.style.strokeDashoffset = 0; }); }
+      else {
+        const lens = made.map((q) => q.getTotalLength() || 0.01);
+        made.forEach((q, i) => { const d = Math.max(0.04, lens[i] * 0.28); q.style.setProperty('--d', d.toFixed(3) + 's'); q.style.setProperty('--w', delay.toFixed(3) + 's'); delay += d + 0.02; });
+      }
+      x += hi - lo + SPACE;
+    }
+    async function write() {
+      const text = field.value.trim().replace(/\s+/g, ' ');
+      if (!text) { field.focus(); return; }
+      writeBtn.disabled = true;
+      try { await startPen(); }
+      catch (e) { status.textContent = `The pen could not start here (${e.message}).`; writeBtn.disabled = false; ready = null; return; }
+      rules(); x = 0; ln = 0; words = 0; delay = 0;
+      page.style.setProperty('--ink-pen', inkFor(writer));
+      status.textContent = 'Writing…';
+      worker.postMessage({ model: 'hand', file: FILE, id: ++run, text, writer, temperature: 0, seed: 0 });
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); write(); });
+    field.addEventListener('focus', () => { startPen().then(() => { if (!run) status.textContent = `The pen is ready: ${hands.length.toLocaleString()} hands, starting with kuoks.`; }).catch(() => {}); }, { once: true });
+    handBtn.addEventListener('click', async () => {
+      try { await startPen(); } catch (e) { return; }
+      writer = hands[Math.floor(Math.random() * hands.length)];
+      if (field.value.trim()) write(); else status.textContent = `Hand ${writer} is holding the pen. Type a line.`;
+    });
 
     // ---------- Forty tests, one pass ----------
     const tests = document.getElementById('tests');
