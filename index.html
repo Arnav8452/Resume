@@ -170,6 +170,11 @@
       gap: 1px;
       background: var(--border);
     }
+    .stack {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+    }
     .exp-item {
       background: var(--bg);
       padding: 2rem;
@@ -218,6 +223,8 @@
       transition: background 0.15s;
     }
     .project-card:hover { background: var(--surface); }
+    .project-title a, .exp-title a { color: inherit; text-decoration: none; border-bottom: 1px solid #333; }
+    .project-title a:hover, .exp-title a:hover { border-color: var(--accent); }
     .project-title {
       font-family: 'DM Serif Display', serif;
       font-size: 1rem;
@@ -280,6 +287,7 @@
       margin-bottom: 0.25rem;
     }
     .edu-school { font-size: 12px; color: var(--muted); }
+    .edu-note { font-size: 11px; color: #555; margin-top: 0.35rem; }
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem;
@@ -291,8 +299,9 @@
     @media (max-width: 600px) {
       .grid-2, .projects-grid { grid-template-columns: 1fr; }
       h2.hero-name { font-size: 2.2rem; }
-      nav { padding: 1rem; }
-      .nav-links { gap: 1rem; }
+      nav { padding: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .edu-block { grid-template-columns: 1fr; gap: 0.5rem; }
     }
   </style>
 </head>
@@ -304,13 +313,14 @@
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
     </div>
   </nav>
 
   <div class="hero">
     <div class="hero-eyebrow">AI &amp; Data Systems · Available Remote</div>
     <h2 class="hero-name">Local-first<br><em>LLM pipelines.</em><br>Zero-cost scale.</h2>
-    <p class="hero-desc">I build agentic workflows and data products that run on commodity hardware — scraping, entity resolution, inference, enrichment — without cloud LLM spend.</p>
+    <p class="hero-desc">I build agentic workflows and data products that run on commodity hardware — scraping, entity resolution, inference, enrichment — without cloud LLM spend. Currently maintaining <a href="https://github.com/Arnav8452/atom" target="_blank" style="color:inherit">Atom</a>, an open-source mascot for Google Antigravity.</p>
     <div class="hero-links">
       <a href="mailto:arnavchandra911@gmail.com">Email</a>
       <a href="https://linkedin.com/in/arnav-chandra-051813325" target="_blank" rel="me">LinkedIn</a>
@@ -324,19 +334,34 @@
 
   <section id="experience">
     <div class="section-label">Experience</div>
-    <div class="grid-2">
+    <div class="stack">
       <div class="exp-item">
         <div class="exp-meta">
           <span>Founder &amp; Lead Developer</span>
           <span>Mar 2026 – Present</span>
         </div>
         <div class="exp-title">Closr</div>
-        <div class="exp-org">Remote</div>
+        <div class="exp-org">Goa, India</div>
         <ul class="exp-bullets">
           <li>Autonomous B2B lead engine across 9+ sources — Meta Ad Library, Reddit, ATS boards, news feeds</li>
           <li>Local inference with Ollama/Qwen 2.5, zero-shot filtering, embeddings, entity resolution, Supabase persistence</li>
           <li>Quota-aware contact discovery with worker concurrency, email validation, API fallback routing</li>
           <li>241 signals → 42 companies, 106 contacts, 27 verified emails in ~92 minutes</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span>AI/ML Automation Engineer · Internship</span>
+          <span>Jun 2026 – Oct 2026</span>
+        </div>
+        <div class="exp-title">FutureFunding</div>
+        <div class="exp-org">AI-native quantitative research lab &amp; evaluation platform · Remote</div>
+        <ul class="exp-bullets">
+          <li>Built a proprietary risk profiler to evaluate traders during evaluation phases, tracking quantitative metrics including Probabilistic Sharpe Ratio (PSR) and tail-risk drawdown control</li>
+          <li>Architected an ecosystem-wide automation pipeline for account compliance: real-time daily drawdown breach alerts, maintenance windows and lifetime performance summaries</li>
+          <li>Automated weekly AI risk-analysis performance reports for simulated trading accounts, with delivery and open-rate tracking via Amazon SES</li>
+          <li>Designed automated win-back, discount and reactivation campaigns to reduce user churn</li>
+          <li>Produced AI-driven onboarding video tutorials with synthetic voiceovers mapping platform rules, system architecture and trading flows</li>
         </ul>
       </div>
       <div class="exp-item">
@@ -361,26 +386,38 @@
     <div class="section-label">Selected Projects</div>
     <div class="projects-grid">
       <div class="project-card">
-        <div class="project-title">Freeloader AI Gateway</div>
+        <div class="project-title"><a href="https://github.com/Arnav8452/atom" target="_blank">Atom — Pixel Mascot for Google Antigravity</a></div>
+        <div class="project-stack">Python (stdlib) · JavaScript · Chrome DevTools Protocol · Canvas · GitHub Actions</div>
+        <div class="project-desc">Open-source companion that sits on the prompt bar of the Antigravity desktop app and the agy CLI, reacting live to the agent: 19 hook-driven states, sustained moods, swarm view with per-model mini-Atoms, and per-model quota sleep. Zero dependencies, zero telemetry, Linux/macOS/Windows; community contributors and skins.</div>
+        <div><span class="stat">87 GitHub stars · 9 forks · MIT</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title"><a href="https://github.com/Arnav8452/Freeloader" target="_blank">Freeloader AI Gateway</a></div>
         <div class="project-stack">TypeScript · Redis · Fastify · Docker · Turborepo</div>
         <div class="project-desc">OpenAI-compatible gateway load-balancing requests across free-tier providers — Gemini, Groq, Cerebras. Redis-backed circuit breakers, SHA-256 caching, token accounting, dynamic model virtualization. Published to npm as @freeloaderapi/core.</div>
         <div><span class="stat">9.43 req/s · 355 tok/s · 1.79s avg latency</span></div>
       </div>
       <div class="project-card">
-        <div class="project-title">Closr Lead Generator</div>
+        <div class="project-title"><a href="https://github.com/Arnav8452/lead_generator_for_closr" target="_blank">Closr Lead Generator</a></div>
         <div class="project-stack">Python · Ollama/Qwen · Supabase · Embeddings · Scraping APIs</div>
         <div class="project-desc">Staged enrichment pipeline: keyword gates → zero-shot classification → semantic chunking → local LLM extraction → entity dedup → email discovery → quota-aware API fallback. Open-sourced on GitHub.</div>
         <div><span class="stat">Open source</span></div>
       </div>
       <div class="project-card">
-        <div class="project-title">Closr Portfolio Builder</div>
+        <div class="project-title"><a href="https://github.com/Arnav8452/Portfolio_builder_for_closr" target="_blank">Closr Portfolio Builder</a></div>
         <div class="project-stack">Next.js · NextAuth · Supabase · Python Workers · Ollama</div>
         <div class="project-desc">Creator verification using OAuth root-node proof, secondary-link ingestion, queue-based scraping, and local LLM analysis into structured creator profiles. Monorepo with public profile pages and worker pipeline.</div>
       </div>
       <div class="project-card">
-        <div class="project-title">Entity Resolution Graph / OSINT</div>
+        <div class="project-title"><a href="https://github.com/Arnav8452/entity_resolution_graph_osint" target="_blank">Entity Resolution Graph / OSINT</a></div>
         <div class="project-stack">Python · Neo4j · Streamlit · Ollama · BART-MNLI</div>
         <div class="project-desc">Local OSINT pipeline — ingests live sources, zero-shot filters, extracts entities with local LLMs, resolves duplicates via fuzzy + vector matching. Streamlit/Neo4j dashboard with visual link analysis and graph-pattern tripwires.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-title"><a href="https://github.com/Arnav8452/nse-retail-edge-research" target="_blank">NSE Retail Edge Research</a></div>
+        <div class="project-stack">Python · Backtesting · Statistics · NSE market data</div>
+        <div class="project-desc">Whether a small retail account can find a real edge in Indian markets: 40+ pre-registered tests on 10 years of NSE data, with locked hold-out years, full statutory costs and comparison against 1,000 random portfolios.</div>
+        <div><span class="stat">40+ tests · 1 passed</span></div>
       </div>
     </div>
   </section>
@@ -397,6 +434,7 @@
           <span class="tag">TypeScript</span>
           <span class="tag">JavaScript</span>
           <span class="tag">SQL</span>
+          <span class="tag">C</span>
         </div>
       </div>
       <div class="skill-group">
@@ -442,6 +480,7 @@
           <span class="tag">GitHub Actions</span>
           <span class="tag">Playwright</span>
           <span class="tag">npm workspaces</span>
+          <span class="tag">Amazon SES</span>
         </div>
       </div>
     </div>
@@ -449,13 +488,23 @@
 
   <div class="divider"></div>
 
-  <section>
+  <section id="education">
     <div class="section-label">Education</div>
-    <div class="edu-block">
-      <div class="edu-year">2024 – 2028</div>
-      <div>
-        <div class="edu-degree">B.E. &amp; B.S., Electrical, Electronics and Communications Engineering</div>
-        <div class="edu-school">BITS Pilani – Goa Campus &nbsp;/&nbsp; University at Buffalo (SEAS)</div>
+    <div class="stack">
+      <div class="edu-block">
+        <div class="edu-year">Aug 2024 – Jul 2028</div>
+        <div>
+          <div class="edu-degree">Bachelor of Engineering (B.E.), Electrical, Electronics and Communications Engineering</div>
+          <div class="edu-school">Birla Institute of Technology and Science (BITS) Pilani – Goa Campus</div>
+          <div class="edu-note">2+2 programme with University at Buffalo</div>
+        </div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-year">Aug 2024 – Aug 2028</div>
+        <div>
+          <div class="edu-degree">Bachelor of Science (B.S.), Electrical, Electronics and Communications Engineering</div>
+          <div class="edu-school">University at Buffalo (SEAS)</div>
+        </div>
       </div>
     </div>
   </section>
