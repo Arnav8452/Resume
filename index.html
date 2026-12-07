@@ -202,14 +202,26 @@
     [data-hand] svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: var(--sw, .026); stroke-linecap: round; stroke-linejoin: round; }
     [data-hand] path { stroke-dasharray: 1.001; stroke-dashoffset: 1.001; }
     [data-hand].drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d, .3s) cubic-bezier(.45,.05,.55,.95) var(--w, 0s); }
-    .hero h1 .hand-line { display: block; --u: clamp(150px, 26vw, 290px); --sw: .02; }
+    .hero h1 .hand-line { display: block; --sw: .02; }
     .hero h1 .hand-line + .hand-line { margin: .12em 0 0 .55em; }
     .room-title[data-hand] { --u: clamp(92px, 11vw, 128px); --sw: .026; }
     .room-head { align-items: end; }
     .room-num { line-height: .85; }
     .hero h1 .hand-row { display: flex; align-items: flex-end; gap: .4rem; }
     .mini-atom { display: block; flex: none; margin-bottom: -.35em; line-height: 0; }
-    .mini-atom canvas { width: clamp(96px, 13vw, 150px); height: auto; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .hero h1 { --u: clamp(150px, 26vw, 290px); }
+    .mini-atom canvas { width: calc(var(--u) * .82); height: auto; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    /* Bumble, roaming */
+    .bumble-roam { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9; }
+    .bumble-hit { position: fixed; left: 0; top: 0; z-index: 9; background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+    .bumble-hit:focus-visible { outline: 2px dashed var(--plum); outline-offset: 2px; }
+    .bumble-home { aspect-ratio: 5 / 4; display: grid; place-items: center; text-align: center; }
+    .bumble-home .gone { max-width: 20em; color: var(--plum); transition: opacity .4s; }
+    .bumble-home .gone p { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.2; }
+    .bumble-home .gone small { display: block; font-size: 11.5px; color: #8a6f76; margin: .6rem 0 1rem; }
+    .bumble-home button { font: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: .55rem .9rem; border: 1px solid var(--plum); background: transparent; color: var(--plum); cursor: pointer; }
+    .bumble-home button:hover { background: var(--plum); color: var(--cream); }
+    .bumble-home.occupied .gone { opacity: 0; pointer-events: none; }
     .book .note { font-size: 11px; color: var(--muted); margin-top: .35rem; }
     footer .sign[data-hand] { --u: 46px; --sw: .04; color: var(--ink); display: inline-block; vertical-align: middle; margin-left: .3rem; }
 
@@ -326,14 +338,18 @@
           </article>
 
           <article class="piece">
-            <div class="frame mat-cream">
-              <canvas id="bumble" class="clickable" width="600" height="480" role="img" aria-label="Bumble, a round cream and peach bird with lavender wings, sitting and changing expressions: smug, curious, happy, annoyed, sleepy. Click to excite him."></canvas>
-              <div class="frame-tag" id="bumble-state">smug</div>
+            <div class="frame mat-cream bumble-home" id="bumble-home">
+              <div class="gone">
+                <p>Bumble has left the frame.</p>
+                <small>He is somewhere in this exhibition, in his lavender sleep mask. He naps if you sit still for long.</small>
+                <button type="button" id="bumble-call">Call him back</button>
+              </div>
+              <div class="frame-tag" id="bumble-state">roaming</div>
             </div>
             <div class="label">
-              <div class="cat">Cat. 02 · Click him too</div>
+              <div class="cat">Cat. 02 · Loose in the building</div>
               <h3>Bumble <span>2026</span></h3>
-              <div class="medium">Vector character rig on canvas, rendered here by Reflect's own drawing engine.</div>
+              <div class="medium">Vector character on canvas, drawn by Reflect's own engine and roaming this page as he roams the app. Wearing: Lavender Sleep Mask, from his closet.</div>
               <p>The companion inside <a href="https://reflectingwithin.com" target="_blank">Reflect</a>, a self-reflection app: a small, judgmental bird who keeps you company with a focus timer, a vent shredder that keeps your words on your device, and gentle nudges to come back.</p>
               <div class="role">Founder &amp; developer · Reflect · Nov 2026 – present</div>
               <ul>
@@ -521,7 +537,7 @@ P3  cockpit      127.0.0.1:8765
   </footer>
 
   <script src="assets/bumble/bumble.js" defer></script>
-  <script src="assets/bumble/bumble-rig.js" defer></script>
+  <script src="assets/bumble/roam.js" defer></script>
   <script>
   (() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -575,12 +591,12 @@ P3  cockpit      127.0.0.1:8765
     if (still) { loadSheet('idle').then((s) => { cur = s; frame = 0; paintAtom(); }); }
     else { nextInPlan(); requestAnimationFrame(tickAtom); setTimeout(() => ['thinking', 'typing', 'happy', 'dance'].forEach(loadSheet), 600); }
 
-    // mini Atom beside the name: the idle loop, always
+    // mini Atom beside the name: typing, always
     const mini = document.getElementById('mini-atom');
     if (mini) {
       const mctx = mini.getContext('2d'); mctx.imageSmoothingEnabled = false;
-      loadSheet('idle').then((s) => {
-        let f = 0, next = 0;
+      loadSheet('typing').then((s) => {
+        let f = (s.loop || [0])[0], next = 0;
         const paint = () => { mctx.clearRect(0, 0, 150, 120); mctx.drawImage(s.img, (f % s.cols) * s.w, Math.floor(f / s.cols) * s.h, s.w, s.h, 0, 0, 150, 120); };
         if (still) return paint();
         const loop = (now) => {
@@ -591,38 +607,8 @@ P3  cockpit      127.0.0.1:8765
       });
     }
 
-    // ---------- Bumble: Reflect's own renderer ----------
-    const bCv = document.getElementById('bumble');
-    const bTag = document.getElementById('bumble-state');
-    const LOOP = 15;
-    const BASE_KEYS = [
-      { t: 0, x: 300, y: 262, s: 1.15, expr: 'smug', pose: 'sitting', lookX: 0, lookY: 0 },
-      { t: 2.6, expr: 'curious', lookX: 0.7, lookY: -0.2 },
-      { t: 4.4, expr: 'happy', lookX: 0, lookY: 0 },
-      { t: 6.8, expr: 'neutral' },
-      { t: 8.2, expr: 'annoyed', lookX: -0.6 },
-      { t: 10.2, expr: 'sleepy', lookX: 0, lookY: 0.2 },
-      { t: 13.0, expr: 'smug', lookY: 0 },
-      { t: LOOP, x: 300, y: 262, s: 1.15, lookX: 0, lookY: 0 },
-    ];
-    let bRig = null, excitedRig = null, excitedAt = -1;
-    const t0 = performance.now();
-    function exprAt(t) { let e = 'smug'; for (const k of BASE_KEYS) if (k.expr && k.t <= t) e = k.expr; return e; }
-    function tickBumble(now) {
-      if (!window.BumbleRig || !window.BumbleKit) { if (!still) requestAnimationFrame(tickBumble); return; }
-      if (!bRig) {
-        bRig = BumbleRig.create(bCv, BASE_KEYS);
-        excitedRig = BumbleRig.create(bCv, [{ t: 0, x: 300, y: 262, s: 1.15, expr: 'excited', pose: 'sitting' }, { t: 1.8, expr: 'happy' }]);
-      }
-      const secs = (now - t0) / 1000;
-      try {
-        if (excitedAt >= 0 && secs - excitedAt < 2.6) { const u = secs - excitedAt; excitedRig.render(u); bTag.textContent = u < 1.8 ? 'excited' : 'happy'; }
-        else { const t = still ? 0.5 : secs % LOOP; bRig.render(t); bTag.textContent = exprAt(t); }
-      } catch (err) { console.warn('bumble', err); return; }
-      if (!still) requestAnimationFrame(tickBumble);
-    }
-    bCv.addEventListener('click', () => { excitedAt = (performance.now() - t0) / 1000; if (still) requestAnimationFrame(tickBumble); });
-    window.addEventListener('load', () => requestAnimationFrame(tickBumble));
+    // Bumble roams the page (assets/bumble/roam.js); the frame's button calls him home
+    document.getElementById('bumble-call').addEventListener('click', () => { if (window.BumbleRoam) window.BumbleRoam.callHome(); });
 
     // ---------- Risk Profile: generated equity curve, drawdowns, PSR ----------
     const rCv = document.getElementById('risk');
