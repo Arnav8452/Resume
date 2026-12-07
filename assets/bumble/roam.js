@@ -35,6 +35,11 @@
   // cards he sits on, like Reflect's insight sections: the captions, wall text, CV entries, the catalogue
   const CARDS = '.label, .wall-text, .cv .entry, .catalogue li, blockquote.cert, .book form';
 
+  // He is drawn on a small canvas that lives in the page (not a full-screen overlay), so the browser
+  // scrolls him with the content for free and only a little square is ever repainted. The layer
+  // covers the whole page and clips him, so he can never make the page wider than the screen.
+  const layer = document.createElement('div');
+  layer.className = 'bumble-layer';
   const canvas = document.createElement('canvas');
   canvas.className = 'bumble-roam';
   canvas.setAttribute('aria-hidden', 'true');
@@ -42,7 +47,8 @@
   hit.className = 'bumble-hit';
   hit.type = 'button';
   hit.setAttribute('aria-label', 'Bumble. Tap him, or drag him somewhere.');
-  document.body.append(canvas, hit);
+  layer.append(canvas, hit);
+  document.body.append(layer);
   const ctx = canvas.getContext('2d');
 
   const sx = () => window.scrollX, sy = () => window.scrollY;
@@ -98,7 +104,14 @@
   const view = () => ({ top: sy() + headerH(), bottom: sy() + innerHeight, mid: sy() + (headerH() + innerHeight) / 2 });
   const docW = () => document.documentElement.clientWidth;
   const frames = () => [...document.querySelectorAll(FRAMES)].filter((f) => f.getBoundingClientRect().width > 0);
-  function wordRects() {
+  let wordCache = null, wordAt = 0, wordH = 0;
+  function wordRects() { // cached for a few seconds: walking every text node is the expensive part
+    const h = document.documentElement.scrollHeight;
+    if (wordCache && performance.now() - wordAt < 4000 && h === wordH) return wordCache;
+    wordCache = measureWords(); wordAt = performance.now(); wordH = h;
+    return wordCache;
+  }
+  function measureWords() {
     const out = [], range = document.createRange(), x = sx(), y = sy();
     for (const el of document.querySelectorAll(WORDS)) {
       const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -422,7 +435,7 @@
   addEventListener('keydown', activity);
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pointer = { x: e.clientX + sx(), y: e.clientY + sy(), at: performance.now() }; activity(); }, { passive: true });
   addEventListener('touchstart', () => { touchMode = true; activity(); }, { passive: true });
-  addEventListener('resize', () => resize());
+  addEventListener('resize', () => { wordCache = null; resize(); });
 
   function startSulk(anchor) { // shooed: storms off behind a frame for 3s, then boomerangs back
     sulkAnchor = anchor;
@@ -838,37 +851,40 @@
     const visible = onScreen(40);
     const moving = zooming || !settled || (s.spark && s.spark.active) || skit === 'dance' || skit === 'lazy_stretch' || squash > 0;
     const every = moving ? 0 : s.pose === 'sleep' ? 64 : 31;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.round(vw * dpr), hh = Math.round(vh * dpr);
-    if (canvas.width !== w || canvas.height !== hh) { canvas.width = w; canvas.height = hh; blank = false; }
     if (!visible) {
-      if (!blank) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); blank = true; }
+      if (!blank) { canvas.style.visibility = 'hidden'; blank = true; }
       if (!press) hit.style.display = 'none';
     } else if (now - lastDraw >= every || blank) {
-      lastDraw = now; blank = false;
-      const ox = sx(), oy = sy(), cx = s.x - ox, cy = s.y - oy;
+      lastDraw = now;
+      if (blank) { canvas.style.visibility = ''; blank = false; }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // a square around him, big enough for his gestures, hearts, Zs and the spark
+      const S = Math.ceil((NATIVE() * Math.max(zoom, want) * 9) / 32) * 32;
+      if (canvas.width !== S * dpr) { canvas.width = S * dpr; canvas.height = S * dpr; canvas.style.width = canvas.style.height = `${S}px`; }
+      const ox = Math.round(s.x - S / 2), oy = Math.round(s.y - S * 0.56); // the canvas's top-left on the page
+      canvas.style.transform = `translate3d(${ox}px, ${oy}px, 0)`;
+      const px = s.x, py = s.y, cx = px - ox, cy = py - oy; // his position on the canvas
       if (s.depthMode === 'behind_card') {
         const list = perch && perch.occluder && !flying() ? [perch.occluder] : frames();
         cards = list.map((f) => {
-          const q = f.getBoundingClientRect();
-          const L = cx + (q.left - cx) / zoom, T = cy + (q.top - cy) / zoom, W = q.width / zoom, H = q.height / zoom;
+          const q = pageRect(f);
+          const L = cx + (q.left - px) / zoom, T = cy + (q.top - py) / zoom, W = q.width / zoom, H = q.height / zoom;
           return { id: 'frame', selector: '.frame', left: L, top: T, right: L + W, bottom: T + H, width: W, height: H, borderRadius: 0 };
         });
       } else cards = [];
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, vw, vh);
-      // the renderer draws in screen space; the spark lives in the same zoomed space as him
+      ctx.clearRect(0, 0, S, S);
       const sp = s.spark, spx = sp ? sp.x : 0, spy = sp ? sp.y : 0;
       s.x = cx; s.y = cy;
-      if (sp) { sp.x = cx + (spx - ox - cx) / zoom; sp.y = cy + (spy - oy - cy) / zoom; }
+      if (sp) { sp.x = cx + (spx - px) / zoom; sp.y = cy + (spy - py) / zoom; }
       ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
-      try { Kit.renderBumbleWorld(ctx, s, cards, time, vw, vh); } catch (e) { console.warn('bumble', e); }
-      s.x = cx + ox; s.y = cy + oy;
+      try { Kit.renderBumbleWorld(ctx, s, cards, time, vw, Math.max(vh, S * 2)); } catch (e) { console.warn('bumble', e); }
+      s.x = px; s.y = py;
       if (sp) { sp.x = spx; sp.y = spy; }
       const r = NATIVE() * zoom;
       hit.style.display = '';
-      hit.style.transform = `translate(${Math.round(cx - r * 1.3)}px, ${Math.round(cy - r * 1.6)}px)`;
-      hit.style.width = `${Math.round(r * 2.6)}px`; hit.style.height = `${Math.round(r * 2.9)}px`;
+      hit.style.transform = `translate3d(${Math.round(px - r * 1.4)}px, ${Math.round(py - r * 1.7)}px, 0)`;
+      hit.style.width = `${Math.round(r * 2.8)}px`; hit.style.height = `${Math.round(r * 3.1)}px`;
     }
     requestAnimationFrame(tick);
   }

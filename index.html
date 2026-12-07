@@ -61,6 +61,8 @@
       --pixel: 'Silkscreen', var(--mono);
     }
     html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; } /* nothing may ever make the page wider than the screen */
+    body { position: relative; }
     body {
       background: var(--wall);
       color: var(--ink);
@@ -225,8 +227,9 @@
     @keyframes blink { 50% { opacity: 0; } }
     .desk figcaption { margin-top: .8rem; font-size: 11px; color: var(--muted); }
     /* Bumble, roaming */
-    .bumble-roam { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9; }
-    .bumble-hit { position: fixed; left: 0; top: 0; z-index: 9; background: transparent; border: 0; padding: 0; cursor: grab; border-radius: 50%; -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .bumble-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 9; }
+    .bumble-roam { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+    .bumble-hit { position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform; background: transparent; border: 0; padding: 0; cursor: grab; border-radius: 50%; -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .bumble-hit:active { cursor: grabbing; }
     .bumble-hit:focus-visible { outline: 2px dashed var(--plum); outline-offset: 2px; }
     .bumble-home { aspect-ratio: 5 / 4; display: grid; place-items: center; text-align: center; }
@@ -273,7 +276,7 @@
     @media (max-width: 600px) {
       header.top { flex-direction: column; align-items: stretch; gap: .5rem; padding: .8rem 1.25rem .6rem; }
       header.top .sub { display: none; }
-      header.top nav { flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; padding-bottom: 2px;
+      header.top nav { min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 1.1rem; scrollbar-width: none; padding-bottom: 2px;
         -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
       header.top nav::-webkit-scrollbar { display: none; }
       header.top nav a { white-space: nowrap; }
@@ -562,7 +565,7 @@ P3  cockpit      127.0.0.1:8765
   </footer>
 
   <script src="assets/bumble/bumble.js?v=4" defer></script>
-  <script src="assets/bumble/roam.js?v=7" defer></script>
+  <script src="assets/bumble/roam.js?v=8" defer></script>
   <script>
   (() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
