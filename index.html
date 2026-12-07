@@ -3,26 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Primary Meta Tags -->
-  <title>Arnav Chandra | AI & Data Systems Engineer</title>
-  <meta name="title" content="Arnav Chandra | AI & Data Systems Engineer">
-  <meta name="description" content="Portfolio and resume of Arnav Chandra. Building local-first LLM pipelines, agentic workflows, and data products.">
+
+  <title>Arnav Chandra · Selected Works 2024–2026</title>
+  <meta name="title" content="Arnav Chandra · Selected Works 2024–2026">
+  <meta name="description" content="Arnav Chandra, builder of AI and data systems. Selected works: Atom, a pixel mascot for Google Antigravity; Reflect and its companion Bumble; risk profiling at FutureFunding; market research on NSE data.">
   <link rel="canonical" href="https://arnav8452.github.io/Resume/" />
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://arnav8452.github.io/Resume/">
-  <meta property="og:title" content="Arnav Chandra | AI & Data Systems Engineer">
-  <meta property="og:description" content="Portfolio and resume of Arnav Chandra. Building local-first LLM pipelines, agentic workflows, and data products.">
+  <meta property="og:title" content="Arnav Chandra · Selected Works 2024–2026">
+  <meta property="og:description" content="Mascots, systems and market research by Arnav Chandra, builder of AI and data systems.">
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:title" content="Arnav Chandra · Selected Works 2024–2026">
+  <meta property="twitter:description" content="Mascots, systems and market research by Arnav Chandra, builder of AI and data systems.">
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://arnav8452.github.io/Resume/">
-  <meta property="twitter:title" content="Arnav Chandra | AI & Data Systems Engineer">
-  <meta property="twitter:description" content="Portfolio and resume of Arnav Chandra. Building local-first LLM pipelines, agentic workflows, and data products.">
-
-  <!-- JSON-LD Schema Markup (The ultimate SEO tool for tying profiles together) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,15 +24,10 @@
     "name": "Arnav Chandra",
     "url": "https://arnav8452.github.io/Resume/",
     "jobTitle": "AI & Data Systems Engineer",
+    "worksFor": { "@type": "Organization", "name": "Reflect", "url": "https://reflectingwithin.com" },
     "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "BITS Pilani"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University at Buffalo"
-      }
+      { "@type": "CollegeOrUniversity", "name": "BITS Pilani, Goa Campus" },
+      { "@type": "CollegeOrUniversity", "name": "University at Buffalo" }
     ],
     "sameAs": [
       "https://github.com/Arnav8452",
@@ -49,469 +38,571 @@
   }
   </script>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Silkscreen&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #0a0a0a;
-      --surface: #111;
-      --border: #222;
-      --accent: #e8e0d0;
-      --muted: #666;
-      --tag-bg: #1a1a1a;
-      --tag-border: #2a2a2a;
+      --wall: #ece7dd;
+      --ink: #1b1714;
+      --ink-soft: #4a433c;
+      --muted: #7d7469;
+      --rule: #cfc7b8;
+      --frame: #1d1a17;
+      --atom-night: #0c1222;
+      --plum: #543844;
+      --cream: #fff2d6;
+      --navy: #0b2a6b;
+      --gold: #b8913f;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --pixel: 'Silkscreen', var(--mono);
     }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--accent);
-      font-family: 'DM Mono', monospace;
+      background: var(--wall);
+      color: var(--ink);
+      font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.6;
-      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(8px);
-      z-index: 10;
+    /* paper grain */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    h1.nav-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.02em;
-      font-weight: normal;
+    main, header, footer { position: relative; z-index: 1; }
+    a { color: inherit; }
+    .skip { position: absolute; left: -999px; top: 0; }
+    .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--wall); padding: .4rem .8rem; z-index: 20; }
+
+    /* entrance */
+    header.top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+      padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--rule);
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      position: sticky; top: 0; background: rgba(236, 231, 221, .93); backdrop-filter: blur(6px); z-index: 10;
     }
-    .nav-links { display: flex; gap: 2rem; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
+    header.top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+    header.top nav a { text-decoration: none; color: var(--muted); }
+    header.top nav a:hover { color: var(--ink); }
+    header.top nav b { font-weight: 400; color: var(--ink); margin-right: .35em; font-family: var(--serif); font-size: 13px; letter-spacing: 0; text-transform: none; font-style: italic; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+    .hero { padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 7vw, 5rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: end; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(3.4rem, 10vw, 8.2rem); line-height: .9; letter-spacing: -.02em;
     }
-    .nav-links a:hover { color: var(--accent); }
-    .hero {
-      padding: 5rem 2rem 4rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .hero-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-    h2.hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      line-height: 1.05;
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-      font-weight: normal;
-    }
-    h2.hero-name em { font-style: italic; color: var(--muted); }
-    .hero-desc {
-      max-width: 560px;
-      color: #999;
-      font-size: 13px;
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-    }
-    .hero-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .hero-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid #333;
-      padding-bottom: 2px;
-      transition: all 0.2s;
-    }
-    .hero-links a:hover { color: var(--accent); border-color: var(--accent); }
-    .divider {
-      height: 1px;
-      background: var(--border);
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3.5rem 2rem;
-    }
-    .section-label {
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-    }
-    .stack {
-      display: grid;
-      gap: 1px;
-      background: var(--border);
-    }
-    .exp-item {
-      background: var(--bg);
-      padding: 2rem;
-      transition: background 0.15s;
-    }
-    .exp-item:hover { background: var(--surface); }
-    .exp-meta {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .exp-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.15rem;
-      margin-bottom: 0.25rem;
-    }
-    .exp-org {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-    .exp-bullets li {
-      font-size: 12px;
-      color: #888;
-      line-height: 1.7;
-      padding-left: 1rem;
+    .hero h1 em { display: block; color: var(--ink-soft); font-size: .42em; line-height: 1.15; margin-top: .6em; letter-spacing: -.005em; }
+    .wall-text { max-width: 34em; color: var(--ink-soft); font-size: 13px; }
+    .wall-text p + p { margin-top: .9em; }
+    .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-top: 1.6rem; font-size: 12px; }
+    .links a { text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
+    .links a:hover { border-color: var(--ink); }
+
+    /* rooms */
+    .room { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--rule); scroll-margin-top: 3.5rem; }
+    .room-head { display: grid; grid-template-columns: 4.5rem 1fr; gap: .2rem 1.6rem; align-items: baseline; margin-bottom: clamp(2.2rem, 5vw, 3.6rem); }
+    .room-num { font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; color: var(--muted); }
+    .room-title { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; font-weight: 400; }
+    .room-note { grid-column: 2; color: var(--muted); max-width: 46em; }
+
+    .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+    .piece { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; min-width: 0; }
+    .pieces > *, .wide > *, .cv > *, .hero > * { min-width: 0; }
+    .frame {
+      border: 12px solid var(--frame);
+      background: #fbf9f4;
+      padding: clamp(14px, 3vw, 30px);
+      box-shadow: 0 2px 0 rgba(0,0,0,.05), 0 28px 50px -26px rgba(45, 32, 20, .55);
       position: relative;
     }
-    .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: #444; }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
+    .frame canvas { display: block; width: 100%; height: auto; }
+    .mat-night { background: radial-gradient(ellipse at 50% 55%, #1b2f55 0%, var(--atom-night) 62%); }
+    .mat-cream { background: radial-gradient(ellipse at 50% 60%, #fff8e8 0%, var(--cream) 70%); }
+    .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .clickable { cursor: pointer; }
+    .frame-tag {
+      position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+      font-family: var(--pixel); font-size: 10px; letter-spacing: .08em; color: #9fd8ff; opacity: .85; white-space: nowrap;
     }
-    .project-card {
-      background: var(--bg);
-      padding: 1.75rem;
-      transition: background 0.15s;
+    .mat-cream .frame-tag { color: var(--plum); font-family: var(--mono); font-style: italic; font-size: 11px; letter-spacing: 0; }
+
+    /* museum label */
+    .label { border-left: 1px solid var(--ink); padding: .1rem 0 .1rem 1rem; max-width: 36em; }
+    .label .cat { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .label h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin: .1rem 0 .35rem; }
+    .label h3 span { font-style: normal; color: var(--muted); font-size: .7em; }
+    .label .medium { color: var(--ink-soft); font-size: 12px; margin-bottom: .7rem; }
+    .label p { color: var(--ink-soft); font-size: 12.5px; }
+    .label p + p { margin-top: .6rem; }
+    .label ul { list-style: none; margin-top: .6rem; display: grid; gap: .35rem; }
+    .label li { font-size: 12px; color: var(--ink-soft); padding-left: 1.1rem; position: relative; }
+    .label li::before { content: "·"; position: absolute; left: .3rem; color: var(--muted); }
+    .label .more { margin-top: .8rem; display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; font-size: 11.5px; }
+    .label .more a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .label .more a:hover { border-color: var(--ink); }
+    .label .role { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: .2rem 0 .5rem; }
+
+    blockquote.cert {
+      margin: .9rem 0 .2rem; padding: .9rem 1rem; background: #f6f2e9; border: 1px solid var(--rule);
+      font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.35; color: var(--navy);
     }
-    .project-card:hover { background: var(--surface); }
-    .project-title a, .exp-title a { color: inherit; text-decoration: none; border-bottom: 1px solid #333; }
-    .project-title a:hover, .exp-title a:hover { border-color: var(--accent); }
-    .project-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
+    blockquote.cert cite { display: block; margin-top: .5rem; font-family: var(--mono); font-style: normal; font-size: 10.5px; letter-spacing: .04em; color: var(--muted); }
+
+    .wide { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .caption { font-size: 11px; color: var(--muted); margin-top: .7rem; font-style: italic; }
+
+    /* NSE: one square in forty */
+    .tests { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; padding: 6px; }
+    .tests i { aspect-ratio: 1; background: #d9d2c3; border: 1px solid #c9c0ae; display: block; transition: transform .2s; }
+    .tests i.pass { background: var(--gold); border-color: #8f6d26; box-shadow: 0 0 0 3px rgba(184,145,63,.25); }
+    .tests i:hover { transform: scale(1.12); }
+    .tests-legend { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
+
+    /* Shadow Scanner: printout */
+    .printout { background: #12100e; color: #d9d2c3; font-family: var(--mono); font-size: 11.5px; line-height: 1.9; padding: clamp(16px, 3vw, 26px); overflow-x: auto; white-space: pre; }
+    .printout .dim { color: #7d7469; }
+    .printout .lock { color: #e9b44c; }
+    .printout .cur { display: inline-block; width: .6em; background: #d9d2c3; animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* archive catalogue */
+    .catalogue { list-style: none; border-top: 1px solid var(--ink); }
+    .catalogue li { display: grid; grid-template-columns: 4.5rem 1.2fr 5rem 2fr; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .catalogue .no { font-size: 10.5px; letter-spacing: .12em; color: var(--muted); }
+    .catalogue .t { font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; }
+    .catalogue .t a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .catalogue .t a:hover { border-color: var(--ink); }
+    .catalogue .y { font-size: 11.5px; color: var(--muted); }
+    .catalogue .d { font-size: 12px; color: var(--ink-soft); }
+    .catalogue .d small { display: block; color: var(--muted); font-size: 11px; margin-top: .2rem; }
+
+    /* CV */
+    .cv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+    .cv h4 { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--ink); padding-bottom: .5rem; margin-bottom: .4rem; }
+    .entry { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+    .entry .when { font-size: 11px; color: var(--muted); }
+    .entry .what { font-family: var(--serif); font-size: 1.15rem; line-height: 1.2; }
+    .entry .where { font-size: 12px; color: var(--ink-soft); margin-top: .15rem; }
+    .materials { display: grid; gap: .55rem; margin-top: .6rem; }
+    .materials div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; font-size: 12px; color: var(--ink-soft); }
+    .materials span { color: var(--muted); font-size: 11px; }
+
+    footer { border-top: 1px solid var(--rule); padding: 2.2rem 0 3rem; font-size: 11px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero, .pieces, .wide, .cv { grid-template-columns: 1fr; }
+      .catalogue li { grid-template-columns: 3.5rem 1fr; }
+      .catalogue .y { grid-column: 2; margin-top: -.6rem; }
+      .catalogue .d { grid-column: 2; }
+      .room-head { grid-template-columns: 1fr; }
+      .room-note { grid-column: 1; }
+      header.top { position: static; }
     }
-    .project-stack {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.04em;
+    @media (max-width: 480px) {
+      .entry, .materials div { grid-template-columns: 1fr; gap: .2rem; }
+      .frame { border-width: 8px; }
     }
-    .project-desc { font-size: 12px; color: #888; line-height: 1.7; }
-    .stat {
-      display: inline-block;
-      background: #1c1a15;
-      border: 1px solid #2e2a20;
-      color: #c8b878;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 2px;
-      margin-top: 0.6rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1px;
-      background: var(--border);
-    }
-    .skill-group { background: var(--bg); padding: 1.5rem; }
-    .skill-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      background: var(--tag-bg);
-      border: 1px solid var(--tag-border);
-      color: #777;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 2px;
-    }
-    .edu-block {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0 2rem;
-      align-items: start;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .edu-year { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; padding-top: 3px; }
-    .edu-degree {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.1rem;
-      margin-bottom: 0.25rem;
-    }
-    .edu-school { font-size: 12px; color: var(--muted); }
-    .edu-note { font-size: 11px; color: #555; margin-top: 0.35rem; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-    @media (max-width: 600px) {
-      .grid-2, .projects-grid { grid-template-columns: 1fr; }
-      h2.hero-name { font-size: 2.2rem; }
-      nav { padding: 1rem; flex-wrap: wrap; gap: 0.5rem; }
-      .nav-links { gap: 1rem; flex-wrap: wrap; }
-      .edu-block { grid-template-columns: 1fr; gap: 0.5rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .printout .cur { animation: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#room-1">Skip to the works</a>
 
-  <nav>
-    <h1 class="nav-name">Arnav Chandra</h1>
-    <div class="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+  <header class="top">
+    <div>Arnav Chandra &nbsp;·&nbsp; Selected Works 2024–2026</div>
+    <nav aria-label="Rooms">
+      <a href="#room-1"><b>I</b>Mascots</a>
+      <a href="#room-2"><b>II</b>Systems</a>
+      <a href="#room-3"><b>III</b>Markets</a>
+      <a href="#archive"><b>IV</b>Archive</a>
+      <a href="#cv">Curriculum vitae</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-label="Introduction">
+        <h1>Arnav<br>Chandra <em>builds small creatures<br>and serious systems.</em></h1>
+        <div class="wall-text">
+          <div class="eyebrow">AI &amp; data systems · Goa, India · open to remote work</div>
+          <p>An exhibition of recent work. Two mascots with inner lives: Atom, who lives on an AI agent's prompt bar, and Bumble, the small judgmental bird inside Reflect. One system for judging risk at a quant evaluation platform. And two honest attempts to find an edge in Indian markets.</p>
+          <p>Studying electrical &amp; electronics engineering at BITS Pilani, Goa, continuing at the University at Buffalo.</p>
+          <div class="links">
+            <a href="mailto:arnavchandra911@gmail.com">Email</a>
+            <a href="https://github.com/Arnav8452" target="_blank" rel="me">GitHub</a>
+            <a href="https://www.linkedin.com/in/arnav-chandra-051813325" target="_blank" rel="me">LinkedIn</a>
+            <a href="https://x.com/Cereal_comentor" target="_blank" rel="me">X</a>
+            <a href="https://www.instagram.com/_xarnav" target="_blank" rel="me">Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROOM I -->
+      <section class="room" id="room-1" aria-labelledby="r1">
+        <div class="room-head">
+          <div class="room-num">I</div>
+          <h2 class="room-title" id="r1">Mascots</h2>
+          <p class="room-note">Characters that react to what software is doing. Both are running live on this wall, drawn by their own engines.</p>
+        </div>
+
+        <div class="pieces">
+          <article class="piece">
+            <div class="frame mat-night">
+              <canvas id="atom" class="pixelated clickable" width="300" height="240" role="img" aria-label="Atom, a round blue pixel mascot in a rainbow beanie, cycling through idle, thinking, typing and happy animations. Click to make him dance."></canvas>
+              <div class="frame-tag" id="atom-state">idle</div>
+            </div>
+            <div class="label">
+              <div class="cat">Cat. 01 · Click him</div>
+              <h3>Atom <span>2026</span></h3>
+              <div class="medium">Pixel sprites drawn in code from original concept sheets; Python standard library, JavaScript, Shadow&nbsp;DOM canvas. 150&nbsp;×&nbsp;120&nbsp;px, 19 states.</div>
+              <p>A mascot that sits on the prompt bar of Google Antigravity and its agy CLI and reacts to the agent in real time: thinking, typing, exploring, delegating to a swarm of mini-Atoms dressed for each worker's model, sulking when sworn at, and curling up to sleep when a model runs out of quota.</p>
+              <p>Open source, zero dependencies, zero telemetry, on Linux, macOS and Windows, with code and skins from a growing community of contributors.</p>
+              <div class="more">
+                <a href="https://github.com/Arnav8452/atom" target="_blank">github.com/Arnav8452/atom</a>
+                <a href="https://arnav8452.github.io/atom/" target="_blank">Atom's website</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="piece">
+            <div class="frame mat-cream">
+              <canvas id="bumble" class="clickable" width="600" height="480" role="img" aria-label="Bumble, a round cream and peach bird with lavender wings, sitting and changing expressions: smug, curious, happy, annoyed, sleepy. Click to excite him."></canvas>
+              <div class="frame-tag" id="bumble-state">smug</div>
+            </div>
+            <div class="label">
+              <div class="cat">Cat. 02 · Click him too</div>
+              <h3>Bumble <span>2026</span></h3>
+              <div class="medium">Vector character rig on canvas, rendered here by Reflect's own drawing engine.</div>
+              <p>The companion inside <a href="https://reflectingwithin.com" target="_blank">Reflect</a>, a self-reflection app: a small, judgmental bird who keeps you company with a focus timer, a vent shredder that keeps your words on your device, and gentle nudges to come back.</p>
+              <div class="role">Founder &amp; developer · Reflect · Nov 2026 – present</div>
+              <ul>
+                <li>A personal map of insights about how you think, feel and react, built from a few honest questions</li>
+                <li>Between Us: two people, two profiles, one report on where they click, clash, and what to say instead</li>
+                <li>Practices and check-ins for every insight; first analysis free, one-time purchases, no subscriptions</li>
+              </ul>
+              <div class="more"><a href="https://reflectingwithin.com" target="_blank">reflectingwithin.com</a><span style="color:var(--muted)">in testing</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ROOM II -->
+      <section class="room" id="room-2" aria-labelledby="r2">
+        <div class="room-head">
+          <div class="room-num">II</div>
+          <h2 class="room-title" id="r2">Systems</h2>
+          <p class="room-note">Work for a quant evaluation platform, where every trader's equity curve is a portrait of their risk.</p>
+        </div>
+
+        <div class="wide">
+          <div>
+            <div class="frame">
+              <canvas id="risk" class="clickable" width="1200" height="720" role="img" aria-label="A generated equity curve in navy ink with its drawdowns washed in ochre below, labelled with maximum drawdown and Probabilistic Sharpe Ratio. Click to draw another."></canvas>
+            </div>
+            <div class="caption">A generated equity curve and its drawdowns, recomputed in your browser. Click for another. Illustrative only; not FutureFunding data.</div>
+          </div>
+          <div class="label">
+            <div class="cat">Cat. 03</div>
+            <h3>Risk Profile <span>2026</span></h3>
+            <div class="role">AI Engineer (intern) · FutureFunding · 5 Jun – 30 Sep 2026</div>
+            <div class="medium">FutureFunding is an AI-native quantitative research lab and trader evaluation platform. Remote.</div>
+            <ul>
+              <li>Built the risk profiler that evaluates traders during evaluation phases, tracking Probabilistic Sharpe Ratio (PSR) and tail-risk drawdown control</li>
+              <li>Architected the platform-wide automation pipeline for account compliance: real-time daily drawdown breach alerts, maintenance windows and lifetime performance summaries</li>
+              <li>Automated weekly AI risk-analysis reports for simulated trading accounts, delivered and tracked through Amazon SES</li>
+              <li>Designed win-back and reactivation campaigns against churn, and AI-made onboarding videos explaining platform rules</li>
+            </ul>
+            <blockquote class="cert">“Outstanding contributions to backend automation, data pipeline engineering, and risk profiling algorithm development.”
+              <cite>Certificate of Internship, AI Engineer · signed by Anuvesh Sharma, CEO · ID FFINT506300926</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROOM III -->
+      <section class="room" id="room-3" aria-labelledby="r3">
+        <div class="room-head">
+          <div class="room-num">III</div>
+          <h2 class="room-title" id="r3">Markets</h2>
+          <p class="room-note">Personal research on Indian markets with a ₹1–2 lakh account. Pre-registered, cost-aware, and mostly about learning what does not work.</p>
+        </div>
+
+        <div class="pieces">
+          <article class="piece">
+            <div class="frame">
+              <div class="tests" id="tests" role="img" aria-label="Forty squares, one gold: out of more than forty pre-registered tests, one passed."></div>
+              <div class="tests-legend"><span>■ failed, or real but untradeable</span><span style="color:var(--gold)">■ passed</span></div>
+            </div>
+            <div class="label">
+              <div class="cat">Cat. 04</div>
+              <h3>Forty Tests, One Pass <span>2026</span></h3>
+              <div class="medium">Python; ten years of NSE end-of-day data for every stock and F&amp;O contract; written up as a paper.</div>
+              <p>More than forty trading ideas, each written down before any result was seen, judged on data it had not been tuned on, with full statutory costs, doubled costs as a stress test, and comparison against a thousand random portfolios.</p>
+              <p>Classic chart rules and stock-selection scores failed. Three effects were real but smaller than retail costs. One passed: small-shareholder tender buybacks, about 15% a year against Nifty's 9% over 2021–2026, now being paper-traded.</p>
+              <div class="more"><a href="https://github.com/Arnav8452/nse-retail-edge-research" target="_blank">nse-retail-edge-research</a></div>
+            </div>
+          </article>
+
+          <article class="piece">
+            <div class="frame" style="padding:0">
+<pre class="printout" role="img" aria-label="The Shadow Scanner's process list printed like a terminal, with live orders locked."><span class="dim"># shadow-scanner, a day on the tape</span>
+P1  recorder     ~875 contracts  → parquet
+P2  shadow-live  30-level depth  → strategies
+                                 → paper accounts
+P3  cockpit      127.0.0.1:8765
+20:00 evening    EOD · IV history · audit · backup
+
+<span class="lock">live orders: LOCKED  (0 of 5 conditions met)</span>
+<span class="dim">every threshold is a hypothesis</span> <span class="cur">&nbsp;</span></pre>
+            </div>
+            <div class="label">
+              <div class="cat">Cat. 05</div>
+              <h3>Shadow Scanner <span>2026</span></h3>
+              <div class="medium">Python; tick-level recorder, Black-76 pricing, paper accounts, local web cockpit.</div>
+              <p>A paper-trading engine for Indian index options and futures. It records about 875 contracts tick by tick, prices options itself with its own IV and greeks, runs each strategy on its own paper account with full costs and margin, and audits every trade against hard risk rules. Live orders stay locked behind five conditions.</p>
+              <div class="more"><a href="https://github.com/Arnav8452/Shadow_Scanner" target="_blank">Shadow_Scanner</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ARCHIVE -->
+      <section class="room" id="archive" aria-labelledby="r4">
+        <div class="room-head">
+          <div class="room-num">IV</div>
+          <h2 class="room-title" id="r4">Archive</h2>
+          <p class="room-note">Earlier systems, mostly built to run on a 4&nbsp;GB laptop GPU with no cloud bill.</p>
+        </div>
+        <ol class="catalogue">
+          <li><span class="no">CAT. 06</span><span class="t"><a href="https://github.com/Arnav8452/Freeloader" target="_blank">Freeloader</a></span><span class="y">2026</span><span class="d">An OpenAI-compatible gateway that spreads LLM requests across free-tier providers, with Redis-backed circuit breakers, request caching and token accounting. Published to npm as @freeloaderapi/core.<small>TypeScript · Redis · Fastify · Docker · Turborepo</small></span></li>
+          <li><span class="no">CAT. 07</span><span class="t"><a href="https://github.com/Arnav8452/lead_generator_for_closr" target="_blank">Closr Lead Generator</a></span><span class="y">2026</span><span class="d">An autonomous B2B lead engine for the creator economy, watching 9+ sources and enriching leads with local models only: 241 signals became 42 companies, 106 contacts and 27 verified emails in about 92 minutes.<small>Python · Ollama/Qwen 2.5 · zero-shot filtering · Supabase</small></span></li>
+          <li><span class="no">CAT. 08</span><span class="t"><a href="https://github.com/Arnav8452/Portfolio_builder_for_closr" target="_blank">Closr Portfolio Builder</a></span><span class="y">2026</span><span class="d">Creator verification that proves platform ownership without credentials, through OAuth root-node proof, link ingestion, queued scraping and local LLM analysis.<small>Next.js · Supabase · Python workers · Ollama</small></span></li>
+          <li><span class="no">CAT. 09</span><span class="t"><a href="https://github.com/Arnav8452/entity_resolution_graph_osint" target="_blank">Entity Resolution Graph</a></span><span class="y">2026</span><span class="d">A local OSINT pipeline that extracts entities with local LLMs, resolves duplicates by fuzzy and vector matching, and draws them into a Neo4j knowledge graph.<small>Python · Neo4j · Streamlit · BART-MNLI · MiniLM</small></span></li>
+          <li><span class="no">CAT. 10</span><span class="t">Zonedge</span><span class="y">2024–25</span><span class="d">A geo-intelligence prototype turning real-estate prices and footfall into business strategy maps. Halted after validating there was no product-market fit.<small>Leaflet · OpenRouteService</small></span></li>
+        </ol>
+      </section>
+
+      <!-- CV -->
+      <section class="room" id="cv" aria-labelledby="r5">
+        <div class="room-head">
+          <div class="room-num">V</div>
+          <h2 class="room-title" id="r5">Curriculum vitae</h2>
+        </div>
+        <div class="cv">
+          <div>
+            <h4>Experience</h4>
+            <div class="entry"><div class="when">Nov 2026 – present</div><div><div class="what">Founder &amp; Developer, Reflect</div><div class="where">reflectingwithin.com · self-reflection app, in testing</div></div></div>
+            <div class="entry"><div class="when">Nov 2026 – present</div><div><div class="what">Creator &amp; maintainer, Atom</div><div class="where">Open-source mascot for Google Antigravity</div></div></div>
+            <div class="entry"><div class="when">5 Jun – 30 Sep 2026</div><div><div class="what">AI Engineer (intern), FutureFunding</div><div class="where">Risk profiling, data pipelines, backend automation · remote</div></div></div>
+            <div class="entry"><div class="when">Nov 2024 – May 2025</div><div><div class="what">Founder &amp; Developer, Zonedge</div><div class="where">Geo-intelligence prototype</div></div></div>
+
+            <h4 style="margin-top:2.4rem">Education</h4>
+            <div class="entry"><div class="when">Aug 2024 – Jul 2028</div><div><div class="what">B.E., Electrical, Electronics &amp; Communications Engineering</div><div class="where">BITS Pilani, Goa Campus · 2+2 programme with the University at Buffalo</div></div></div>
+            <div class="entry"><div class="when">Aug 2024 – Aug 2028</div><div><div class="what">B.S., Electrical, Electronics &amp; Communications Engineering</div><div class="where">University at Buffalo (SEAS)</div></div></div>
+          </div>
+          <div>
+            <h4>Materials</h4>
+            <div class="materials">
+              <div><span>Languages</span>Python, TypeScript, JavaScript, SQL, C</div>
+              <div><span>AI &amp; data</span>Ollama, Qwen, RAG, ReAct agents, embeddings, BART-MNLI, entity resolution, vector search, risk metrics (PSR, drawdown)</div>
+              <div><span>Backend</span>Node.js, Fastify, Redis, Supabase, PostgreSQL, Neo4j, SQLite, Amazon SES</div>
+              <div><span>Frontend</span>React, Next.js, Tailwind CSS, Streamlit, Vite, canvas</div>
+              <div><span>Tooling</span>Docker, Turborepo, GitHub Actions, Playwright, npm workspaces, Chrome DevTools Protocol</div>
+            </div>
+            <h4 style="margin-top:2.4rem">Visitor information</h4>
+            <div class="wall-text" style="margin-top:.8rem">
+              <p>Open to remote roles in AI engineering and data systems. The quickest way in is <a href="mailto:arnavchandra911@gmail.com">arnavchandra911@gmail.com</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </nav>
-
-  <div class="hero">
-    <div class="hero-eyebrow">AI &amp; Data Systems · Available Remote</div>
-    <h2 class="hero-name">Local-first<br><em>LLM pipelines.</em><br>Zero-cost scale.</h2>
-    <p class="hero-desc">I build agentic workflows and data products that run on commodity hardware — scraping, entity resolution, inference, enrichment — without cloud LLM spend. Currently maintaining <a href="https://github.com/Arnav8452/atom" target="_blank" style="color:inherit">Atom</a>, an open-source mascot for Google Antigravity.</p>
-    <div class="hero-links">
-      <a href="mailto:arnavchandra911@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/arnav-chandra-051813325" target="_blank" rel="me">LinkedIn</a>
-      <a href="https://github.com/Arnav8452" target="_blank" rel="me">GitHub</a>
-      <a href="https://x.com/Cereal_comentor" target="_blank" rel="me">X (Twitter)</a>
-      <a href="https://www.instagram.com/_xarnav" target="_blank" rel="me">Instagram</a>
-    </div>
-  </div>
-
-  <div class="divider"></div>
-
-  <section id="experience">
-    <div class="section-label">Experience</div>
-    <div class="stack">
-      <div class="exp-item">
-        <div class="exp-meta">
-          <span>Founder &amp; Developer</span>
-          <span>Nov 2026 – Present</span>
-        </div>
-        <div class="exp-title"><a href="https://reflectingwithin.com" target="_blank">Reflect</a></div>
-        <div class="exp-org">reflectingwithin.com · Self-reflection app · In testing</div>
-        <ul class="exp-bullets">
-          <li>Building a self-reflection app that turns a few honest questions into a personal map of insights about how people think, feel and react, written in plain words</li>
-          <li>Between Us: two people each build a profile, and one shared report shows where they click, where they clash and what to say instead</li>
-          <li>Each insight comes with small practices and check-ins, plus Bumble, a companion with a focus timer and a vent shredder that keeps entries on the device</li>
-          <li>Free first analysis with one-time purchases and no subscriptions; privacy-first by design</li>
-        </ul>
-      </div>
-      <div class="exp-item">
-        <div class="exp-meta">
-          <span>AI/ML Automation Engineer · Internship</span>
-          <span>Jun 2026 – Oct 2026</span>
-        </div>
-        <div class="exp-title">FutureFunding</div>
-        <div class="exp-org">AI-native quantitative research lab &amp; evaluation platform · Remote</div>
-        <ul class="exp-bullets">
-          <li>Built a proprietary risk profiler to evaluate traders during evaluation phases, tracking quantitative metrics including Probabilistic Sharpe Ratio (PSR) and tail-risk drawdown control</li>
-          <li>Architected an ecosystem-wide automation pipeline for account compliance: real-time daily drawdown breach alerts, maintenance windows and lifetime performance summaries</li>
-          <li>Automated weekly AI risk-analysis performance reports for simulated trading accounts, with delivery and open-rate tracking via Amazon SES</li>
-          <li>Designed automated win-back, discount and reactivation campaigns to reduce user churn</li>
-          <li>Produced AI-driven onboarding video tutorials with synthetic voiceovers mapping platform rules, system architecture and trading flows</li>
-        </ul>
-      </div>
-      <div class="exp-item">
-        <div class="exp-meta">
-          <span>Founder / Developer</span>
-          <span>Nov 2024 – May 2025</span>
-        </div>
-        <div class="exp-title">Zonedge</div>
-        <div class="exp-org">Prototype Phase · Remote</div>
-        <ul class="exp-bullets">
-          <li>Localized geo-intelligence prototype translating real-estate pricing and footfall signals into business strategy maps</li>
-          <li>Built with Leaflet and OpenRouteService</li>
-          <li>Validated lack of product-market fit and pivoted toward AI/data systems</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="projects">
-    <div class="section-label">Selected Projects</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/atom" target="_blank">Atom — Pixel Mascot for Google Antigravity</a></div>
-        <div class="project-stack">Python (stdlib) · JavaScript · Chrome DevTools Protocol · Canvas · GitHub Actions</div>
-        <div class="project-desc">Open-source companion that sits on the prompt bar of the Antigravity desktop app and the agy CLI, reacting live to the agent: 19 hook-driven states, sustained moods, swarm view with per-model mini-Atoms, and per-model quota sleep. Zero dependencies, zero telemetry, Linux/macOS/Windows; community contributors and skins.</div>
-        <div><span class="stat">87 GitHub stars · 9 forks · MIT</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/Freeloader" target="_blank">Freeloader AI Gateway</a></div>
-        <div class="project-stack">TypeScript · Redis · Fastify · Docker · Turborepo</div>
-        <div class="project-desc">OpenAI-compatible gateway load-balancing requests across free-tier providers — Gemini, Groq, Cerebras. Redis-backed circuit breakers, SHA-256 caching, token accounting, dynamic model virtualization. Published to npm as @freeloaderapi/core.</div>
-        <div><span class="stat">9.43 req/s · 355 tok/s · 1.79s avg latency</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/lead_generator_for_closr" target="_blank">Closr Lead Generator</a></div>
-        <div class="project-stack">Python · Ollama/Qwen · Supabase · Embeddings · Scraping APIs</div>
-        <div class="project-desc">Staged enrichment pipeline: keyword gates → zero-shot classification → semantic chunking → local LLM extraction → entity dedup → email discovery → quota-aware API fallback. Open-sourced on GitHub.</div>
-        <div><span class="stat">241 signals → 42 companies · 106 contacts · 27 verified emails in ~92 min</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/Portfolio_builder_for_closr" target="_blank">Closr Portfolio Builder</a></div>
-        <div class="project-stack">Next.js · NextAuth · Supabase · Python Workers · Ollama</div>
-        <div class="project-desc">Creator verification using OAuth root-node proof, secondary-link ingestion, queue-based scraping, and local LLM analysis into structured creator profiles. Monorepo with public profile pages and worker pipeline.</div>
-      </div>
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/entity_resolution_graph_osint" target="_blank">Entity Resolution Graph / OSINT</a></div>
-        <div class="project-stack">Python · Neo4j · Streamlit · Ollama · BART-MNLI</div>
-        <div class="project-desc">Local OSINT pipeline — ingests live sources, zero-shot filters, extracts entities with local LLMs, resolves duplicates via fuzzy + vector matching. Streamlit/Neo4j dashboard with visual link analysis and graph-pattern tripwires.</div>
-      </div>
-      <div class="project-card">
-        <div class="project-title"><a href="https://github.com/Arnav8452/nse-retail-edge-research" target="_blank">NSE Retail Edge Research</a></div>
-        <div class="project-stack">Python · Backtesting · Statistics · NSE market data</div>
-        <div class="project-desc">Whether a small retail account can find a real edge in Indian markets: 40+ pre-registered tests on 10 years of NSE data, with locked hold-out years, full statutory costs and comparison against 1,000 random portfolios.</div>
-        <div><span class="stat">40+ tests · 1 passed</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="skills">
-    <div class="section-label">Technical Skills</div>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-label">Languages</div>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">SQL</span>
-          <span class="tag">C</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">AI / Data</div>
-        <div class="skill-tags">
-          <span class="tag">Ollama</span>
-          <span class="tag">Qwen</span>
-          <span class="tag">RAG</span>
-          <span class="tag">ReAct agents</span>
-          <span class="tag">Embeddings</span>
-          <span class="tag">BART-MNLI</span>
-          <span class="tag">Entity resolution</span>
-          <span class="tag">Vector search</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">Backend / DBs</div>
-        <div class="skill-tags">
-          <span class="tag">Node.js</span>
-          <span class="tag">Fastify</span>
-          <span class="tag">Redis</span>
-          <span class="tag">Supabase</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Neo4j</span>
-          <span class="tag">SQLite</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">Frontend</div>
-        <div class="skill-tags">
-          <span class="tag">React</span>
-          <span class="tag">Next.js</span>
-          <span class="tag">Tailwind CSS</span>
-          <span class="tag">Streamlit</span>
-          <span class="tag">Vite</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-label">DevOps</div>
-        <div class="skill-tags">
-          <span class="tag">Docker</span>
-          <span class="tag">Turborepo</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Playwright</span>
-          <span class="tag">npm workspaces</span>
-          <span class="tag">Amazon SES</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="education">
-    <div class="section-label">Education</div>
-    <div class="stack">
-      <div class="edu-block">
-        <div class="edu-year">Aug 2024 – Jul 2028</div>
-        <div>
-          <div class="edu-degree">Bachelor of Engineering (B.E.), Electrical, Electronics and Communications Engineering</div>
-          <div class="edu-school">Birla Institute of Technology and Science (BITS) Pilani – Goa Campus</div>
-          <div class="edu-note">2+2 programme with University at Buffalo</div>
-        </div>
-      </div>
-      <div class="edu-block">
-        <div class="edu-year">Aug 2024 – Aug 2028</div>
-        <div>
-          <div class="edu-degree">Bachelor of Science (B.S.), Electrical, Electronics and Communications Engineering</div>
-          <div class="edu-school">University at Buffalo (SEAS)</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <footer>
-    Arnav Chandra &nbsp;·&nbsp; arnavchandra911@gmail.com &nbsp;·&nbsp; Available Remote
+    <div class="wrap">
+      <span>Arnav Chandra · Selected Works 2024–2026</span>
+      <span>Exhibition designed and built by the artist. Atom and Bumble are drawn live by their own code.</span>
+    </div>
   </footer>
 
+  <script src="assets/bumble/bumble.js" defer></script>
+  <script src="assets/bumble/bumble-rig.js" defer></script>
+  <script>
+  (() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- Atom: real sprite sheets, intro → loop → outro ----------
+    const atomCv = document.getElementById('atom');
+    const atomTag = document.getElementById('atom-state');
+    const actx = atomCv.getContext('2d');
+    actx.imageSmoothingEnabled = false;
+    const sheets = {};
+    function loadSheet(name) {
+      if (!sheets[name]) {
+        sheets[name] = Promise.all([
+          fetch(`assets/atom/${name}.json`).then((r) => r.json()),
+          new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = `assets/atom/${name}.webp`; }),
+        ]).then(([meta, img]) => ({ ...meta, img }));
+      }
+      return sheets[name];
+    }
+    const PLAN = [['idle', 7000], ['thinking', 5200], ['typing', 5600], ['happy', 0], ['idle', 6000], ['typing', 4200], ['thinking', 4200], ['happy', 0]];
+    let step = 0, cur = null, frame = 0, nextAt = 0, until = 0, once = false;
+    async function play(name, ms) {
+      const s = await loadSheet(name);
+      cur = s; frame = 0; nextAt = 0; once = !ms; until = ms ? performance.now() + ms : 0;
+      atomTag.textContent = name === 'dance' ? 'dancing!' : name;
+    }
+    function nextInPlan() { const [n, ms] = PLAN[step % PLAN.length]; step++; play(n, ms); }
+    function paintAtom() {
+      const sx = (frame % cur.cols) * cur.w, sy = Math.floor(frame / cur.cols) * cur.h;
+      actx.clearRect(0, 0, atomCv.width, atomCv.height);
+      actx.drawImage(cur.img, sx, sy, cur.w, cur.h, 0, 0, atomCv.width, atomCv.height);
+    }
+    function tickAtom(now) {
+      requestAnimationFrame(tickAtom);
+      if (!cur) return;
+      if (!nextAt) nextAt = now + cur.durations[0];
+      while (now >= nextAt) {
+        frame++;
+        const [lo, hi] = cur.loop || [0, cur.durations.length - 1];
+        if (once) {
+          if (frame >= cur.durations.length) { const was = cur; nextInPlan(); frame = was.durations.length - 1; nextAt = Infinity; break; }
+        } else if (frame > hi) {
+          if (now >= until) { frame = hi; nextInPlan(); nextAt = Infinity; break; }
+          frame = lo;
+        }
+        nextAt += cur.durations[frame] || 100;
+      }
+      paintAtom();
+    }
+    atomCv.addEventListener('click', () => { if (!still) play('dance', 0); });
+    if (still) { loadSheet('idle').then((s) => { cur = s; frame = 0; paintAtom(); }); }
+    else { nextInPlan(); requestAnimationFrame(tickAtom); setTimeout(() => ['thinking', 'typing', 'happy', 'dance'].forEach(loadSheet), 600); }
+
+    // ---------- Bumble: Reflect's own renderer ----------
+    const bCv = document.getElementById('bumble');
+    const bTag = document.getElementById('bumble-state');
+    const LOOP = 15;
+    const BASE_KEYS = [
+      { t: 0, x: 300, y: 262, s: 1.15, expr: 'smug', pose: 'sitting', lookX: 0, lookY: 0 },
+      { t: 2.6, expr: 'curious', lookX: 0.7, lookY: -0.2 },
+      { t: 4.4, expr: 'happy', lookX: 0, lookY: 0 },
+      { t: 6.8, expr: 'neutral' },
+      { t: 8.2, expr: 'annoyed', lookX: -0.6 },
+      { t: 10.2, expr: 'sleepy', lookX: 0, lookY: 0.2 },
+      { t: 13.0, expr: 'smug', lookY: 0 },
+      { t: LOOP, x: 300, y: 262, s: 1.15, lookX: 0, lookY: 0 },
+    ];
+    let bRig = null, excitedRig = null, excitedAt = -1;
+    const t0 = performance.now();
+    function exprAt(t) { let e = 'smug'; for (const k of BASE_KEYS) if (k.expr && k.t <= t) e = k.expr; return e; }
+    function tickBumble(now) {
+      if (!window.BumbleRig || !window.BumbleKit) { if (!still) requestAnimationFrame(tickBumble); return; }
+      if (!bRig) {
+        bRig = BumbleRig.create(bCv, BASE_KEYS);
+        excitedRig = BumbleRig.create(bCv, [{ t: 0, x: 300, y: 262, s: 1.15, expr: 'excited', pose: 'sitting' }, { t: 1.8, expr: 'happy' }]);
+      }
+      const secs = (now - t0) / 1000;
+      try {
+        if (excitedAt >= 0 && secs - excitedAt < 2.6) { const u = secs - excitedAt; excitedRig.render(u); bTag.textContent = u < 1.8 ? 'excited' : 'happy'; }
+        else { const t = still ? 0.5 : secs % LOOP; bRig.render(t); bTag.textContent = exprAt(t); }
+      } catch (err) { console.warn('bumble', err); return; }
+      if (!still) requestAnimationFrame(tickBumble);
+    }
+    bCv.addEventListener('click', () => { excitedAt = (performance.now() - t0) / 1000; if (still) requestAnimationFrame(tickBumble); });
+    window.addEventListener('load', () => requestAnimationFrame(tickBumble));
+
+    // ---------- Risk Profile: generated equity curve, drawdowns, PSR ----------
+    const rCv = document.getElementById('risk');
+    const rctx = rCv.getContext('2d');
+    function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+    const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+    function drawRisk(seed) {
+      const rnd = mulberry32(seed);
+      const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+      const n = 252, mu = 0.0006 + rnd() * 0.0008, sig = 0.009 + rnd() * 0.006;
+      const rets = [], eq = [1], peak = [1], dd = [0];
+      for (let i = 1; i <= n; i++) {
+        const shock = rnd() < 0.02 ? -Math.abs(gauss()) * sig * 3 : 0;
+        const r = mu + sig * gauss() + shock; rets.push(r);
+        eq.push(eq[i - 1] * (1 + r)); peak.push(Math.max(peak[i - 1], eq[i])); dd.push(eq[i] / peak[i] - 1);
+      }
+      const m = rets.reduce((a, b) => a + b, 0) / n;
+      const sd = Math.sqrt(rets.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1));
+      const sk = rets.reduce((a, b) => a + ((b - m) / sd) ** 3, 0) / n;
+      const ku = rets.reduce((a, b) => a + ((b - m) / sd) ** 4, 0) / n;
+      const sr = m / sd;
+      const psr = Phi(sr * Math.sqrt(n - 1) / Math.sqrt(Math.max(1e-9, 1 - sk * sr + (ku - 1) / 4 * sr * sr)));
+      const maxDD = Math.min(...dd), iDD = dd.indexOf(maxDD);
+
+      const W = rCv.width, H = rCv.height, L = 70, R = 40, T = 90, mid = H * 0.64, B = H - 60;
+      rctx.clearRect(0, 0, W, H);
+      rctx.fillStyle = '#fbf9f4'; rctx.fillRect(0, 0, W, H);
+      const lo = Math.min(...eq), hi = Math.max(...peak);
+      const X = (i) => L + (W - L - R) * i / n;
+      const Y = (v) => mid - 20 - (mid - 20 - T) * (v - lo) / (hi - lo || 1);
+      const base = mid + 18;
+      const D = (v) => base + (B - base) * (v / (maxDD || -1));
+      // drawdown wash
+      rctx.beginPath(); rctx.moveTo(X(0), base);
+      for (let i = 0; i <= n; i++) rctx.lineTo(X(i), D(dd[i]));
+      rctx.lineTo(X(n), base); rctx.closePath();
+      const g = rctx.createLinearGradient(0, base, 0, B); g.addColorStop(0, 'rgba(180,83,42,.16)'); g.addColorStop(1, 'rgba(180,83,42,.55)');
+      rctx.fillStyle = g; rctx.fill();
+      rctx.strokeStyle = 'rgba(180,83,42,.8)'; rctx.lineWidth = 1.5; rctx.stroke();
+      rctx.strokeStyle = '#cfc7b8'; rctx.lineWidth = 1; rctx.beginPath(); rctx.moveTo(L, base); rctx.lineTo(W - R, base); rctx.stroke();
+      // running peak
+      rctx.setLineDash([3, 6]); rctx.strokeStyle = 'rgba(11,42,107,.35)'; rctx.beginPath();
+      for (let i = 0; i <= n; i++) { if (i) rctx.lineTo(X(i), Y(peak[i])); else rctx.moveTo(X(i), Y(peak[i])); }
+      rctx.stroke(); rctx.setLineDash([]);
+      // equity ink
+      rctx.strokeStyle = '#0b2a6b'; rctx.lineWidth = 3; rctx.lineJoin = 'round'; rctx.beginPath();
+      for (let i = 0; i <= n; i++) { if (i) rctx.lineTo(X(i), Y(eq[i])); else rctx.moveTo(X(i), Y(eq[i])); }
+      rctx.stroke();
+      // max drawdown mark
+      rctx.fillStyle = '#b4532a'; rctx.beginPath(); rctx.arc(X(iDD), D(maxDD), 6, 0, 7); rctx.fill();
+      rctx.font = '500 22px "IBM Plex Mono", monospace'; rctx.fillStyle = '#1b1714';
+      const ddTxt = `max drawdown ${(maxDD * 100).toFixed(1)}%`;
+      const tx = Math.max(L, Math.min(X(iDD) + 14, W - R - rctx.measureText(ddTxt).width));
+      rctx.fillText(ddTxt, tx, Math.min(D(maxDD) + 8, B + 26));
+      rctx.font = 'italic 44px "Instrument Serif", Georgia, serif'; rctx.fillStyle = '#0b2a6b';
+      const psrTxt = `PSR ${psr.toFixed(2)}`;
+      rctx.fillText(psrTxt, L, T - 34);
+      const pw = rctx.measureText(psrTxt).width;
+      rctx.font = '20px "IBM Plex Mono", monospace'; rctx.fillStyle = '#7d7469';
+      rctx.fillText(`one trading year · ${n} days · return ${((eq[n] - 1) * 100).toFixed(1)}%`, L + pw + 26, T - 40);
+      rctx.fillText('drawdown', L, B + 46);
+    }
+    let seed = (Date.now() / 86400000) | 0;
+    const redraw = () => drawRisk(seed);
+    redraw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+    rCv.addEventListener('click', () => { seed += 1; redraw(); });
+
+    // ---------- Forty tests, one pass ----------
+    const tests = document.getElementById('tests');
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('i');
+      if (i === 27) { c.className = 'pass'; c.title = 'Passed: small-shareholder tender buybacks'; }
+      else c.title = 'Failed, or real but smaller than retail costs';
+      tests.appendChild(c);
+    }
+  })();
+  </script>
 </body>
 </html>
