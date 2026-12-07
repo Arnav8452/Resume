@@ -587,7 +587,7 @@ P3  cockpit      127.0.0.1:8765
       }
       paintAtom();
     }
-    atomCv.addEventListener('click', () => { if (!still) play('dance', 0); });
+    atomCv.addEventListener('click', () => { if (!still) play('dance', 0); dispatchEvent(new CustomEvent('exhibit', { detail: { what: 'atom-dance', el: atomCv } })); });
     if (still) { loadSheet('idle').then((s) => { cur = s; frame = 0; paintAtom(); }); }
     else { nextInPlan(); requestAnimationFrame(tickAtom); setTimeout(() => ['thinking', 'typing', 'happy', 'dance'].forEach(loadSheet), 600); }
 
@@ -676,7 +676,7 @@ P3  cockpit      127.0.0.1:8765
     const redraw = () => drawRisk(seed);
     redraw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
-    rCv.addEventListener('click', () => { seed += 1; redraw(); });
+    rCv.addEventListener('click', () => { seed += 1; redraw(); dispatchEvent(new CustomEvent('exhibit', { detail: { what: 'risk', el: rCv } })); });
 
     // ---------- Handwritten titles (PenGPT, hand kuoks) ----------
     const NS = 'http://www.w3.org/2000/svg';
@@ -750,7 +750,7 @@ P3  cockpit      127.0.0.1:8765
           if (m.ready) { hands = m.writers; ok(); return; }
           if (m.id !== run) return;
           if (m.points) return place(m.points);
-          if (m.done) { status.textContent = `${words} word${words === 1 ? '' : 's'} in ${(m.ms / 1000).toFixed(2)} s, in your browser · hand ${writer} of ${(hands.length).toLocaleString()}`; writeBtn.disabled = false; }
+          if (m.done) { status.textContent = `${words} word${words === 1 ? '' : 's'} in ${(m.ms / 1000).toFixed(2)} s, in your browser · hand ${writer} of ${(hands.length).toLocaleString()}`; writeBtn.disabled = false; dispatchEvent(new CustomEvent('exhibit', { detail: { what: 'book', el: page } })); }
         };
         status.textContent = 'Fetching the pen…';
         worker.postMessage({ model: 'hand', file: FILE, id: 'init' });
